@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "rattle-json-ratchets",
+  "kind": "algorithm",
+  "title": "DOM Tape scalar unroll: digit-4 scans, fast whitespace, UTF-8 bulk extend at 20,511 cycles/KiB",
+  "claim": "Artifact reaches 20,511 cg_cycles_per_kb on rfc8259-dom-tape-x86 under the pinned rattle-json-dom-v1 checker (baseline 22,664, Leap target 21,304), verified in isolated GitHub Actions eval run 50482671176 with checker image sha256:127f8c814a0c3c9563d1e4bef9bd3ecaac23a545c4eff61a23424d64c1d25b43.",
+  "novelty": "First DOM Tape rung beyond the scalar starter: 4-digit unrolled int/frac scans guarded by a mantissa bound that keeps every spec step in can_push_digit, a two-compare whitespace predicate, single extend_from_slice for 2/3-byte UTF-8 sequences, and inline hints on leaf predicates. No SIMD, no spec or contract change.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/1b0ecb769cdeeb7158752e1a2a67dadff115bfd0/candidate/dom_parser.rattle",
+      "relationship": "Starter incumbent 22,664 optimized here"
+    }
+  ],
+  "research_direction": "Verified DOM Tape parser scalar unrolling",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/1b0ecb769cdeeb7158752e1a2a67dadff115bfd0/scores-dom.json",
+        "title": "DOM Tape scores",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Baseline 22,664 and stretch targets for this rung",
+        "priority_evidence": "Pinned main commit 1b0ecb769cde enrolls DOM Tape target"
+      }
+    ],
+    "discovery_basis": "Checked open arena PRs on 2026-12-19: only Stage 2 summary PRs #8 and #10 open, no DOM Tape competitor PR; author inescz-cyber has 0 prior arena PRs. Limits: search covered this repo open PRs only."
+  },
+  "evidence": {
+    "kind": "ratchet",
+    "artifact_path": "research/artifacts/dom-tape-scalar-unroll-leap.json",
+    "reproduce": "pnp check research/submissions/dom-tape-scalar-unroll-leap.json runs the <5ms static Rattle/AnTT anti-slop gate and, with rattle + antt + antt-core installed locally, runs the local rattle-json-dom-v1 diagnostic; pnp preflight PR_NUMBER --wait runs the pinned isolated x86-64 verifier & benchmark.",
+    "ratchet": "rfc8259-dom-tape-x86"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8D008a725A3201F19CE5Cd45cFD9B30DB6e3A71f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-authored optimization of the DOM starter candidate, proof-preserving edits only, evaluated with the pinned checker via GitHub Actions."
+  },
+  "limitations": "Score is the pinned 4-file Cachegrind metric; hosted checker/jury verdict pending. String clean-run unroll was dropped after its loop-preserved proof goal failed; this rung stays scalar, far above simdjson DOM boss 7,789 and hard bound 0."
+}
