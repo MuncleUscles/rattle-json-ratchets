@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "rattle-json-ratchets",
+  "kind": "algorithm",
+  "title": "In-place &mut JsonSummary accumulation, specialized object-child dispatch, SIMD fraction scan, and fast colon-space key parsing",
+  "claim": "The local rattle-json-v1 verifier measured 3,827 cg_cycles_per_kb on rfc8259-json-x86, a reduction of 746 cg_cycles_per_kb (-16.31%) relative to the credited 4,573 in PR 6 (and -30.20% relative to PR 4's 5,483). Per-file Cachegrind scores dropped across all three workloads: canada.json from 3,340 to 3,235 (253 branch mispreds/MB), citm_catalog.json from 4,714 to 3,585 (-1,129), and twitter.json from 8,583 to 6,602 (-1,981), reaching 5.04x serde_json::Visitor and 3.26x simdjson::ondemand. The unchanged parse_json contract proves MatchesSummary against the frozen RFC 8259 specification with zero axioms under both AnTT kernels, conformance tests, and corpus mutations.",
+  "novelty": "Eliminates per-value 56-byte JsonSummary construction, return, and 7-field addition across recursive value parsing by accumulating directly into a mutable &mut JsonSummary via a new CanFit / AccResult AnTT specification and shift lemmas (parse_array_rest_shift, parse_object_rest_shift). Splits child dispatch into parse_child_into (for array elements, with counted table/vector fast paths returning raw (arrays, numbers) counts rather than a 7-field struct) and parse_obj_child_into (for object values, prioritizing strings and primitives without nested numeric-table overhead). Adds a verified fast path in parse_member_key_into for the common \": \" separator followed by a non-whitespace byte (skipping two skip_ws calls per object member), and directly invokes u8x32 digit_break inside parse_frac without an extra scalar first-digit branch.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/01f229381f3429fbae8fac978abc815c2b04db5a/research/artifacts/json-numeric-table.json",
+      "relationship": "PR 6 supplies the verified SIMD digit/space/string scans, delimiter-carrying vector_number, and counted scan_table/scan_vector loops. This contribution replaces value-returning summary construction across the entire recursive parser with in-place &mut JsonSummary accumulation, splits object-value vs array-element dispatch, adds a fast \": \" member-key path, and directly invokes u8x32 digit_break in parse_frac."
+    }
+  ],
+  "research_direction": "Eliminate per-value summary materialization via mutable-reference accumulation and specialize object/fraction hot paths",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/01f229381f3429fbae8fac978abc815c2b04db5a/research/artifacts/json-numeric-table.json",
+        "title": "Credited Rattle parser and AnTT proofs from PR 6",
+        "authors": [
+          "evgk"
+        ],
+        "relationship": "PR 6 supplies the verified SIMD digit/space/string scans, vector_number, and counted scan_table/scan_vector loops that this submission extends with in-place &mut JsonSummary accumulation, specialized object-child dispatch, fast colon-space key parsing, and direct SIMD fraction scanning.",
+        "priority_evidence": "The canonical research tree at 01f229381f3429fbae8fac978abc815c2b04db5a contains the parent artifact. GenLayer credited pr-6-581ddf12d545-dac9656cbbf0 at 4,573 cg_cycles_per_kb."
+      }
+    ],
+    "discovery_basis": "Derived from quantitative Cachegrind profiling of the credited PR 6 parser against the frozen RFC 8259 specification and verified locally with the pinned rattle-json-v1 verifier."
+  },
+  "evidence": {
+    "kind": "ratchet",
+    "artifact_path": "research/artifacts/json-inplace-acc-fast-colon.json",
+    "reproduce": "In the rattle-json-ratchets checkout with the pinned verifier and Docker image, run ./pnp-json unpack research/artifacts/json-inplace-acc-fast-colon.json /tmp/json-inplace-acc-fast-colon.rattle && ./eval.sh /tmp/json-inplace-acc-fast-colon.rattle (or pnp check research/submissions/json-inplace-acc-fast-colon.json). Compare NANOCLIMB_SCORE (3,827) and per-file cg_cycles_per_kb against PR 6 (4,573).",
+    "ratchet": "rfc8259-json-x86"
+  },
+  "dependencies": [
+    {
+      "id": "pr-6-581ddf12d545-dac9656cbbf0",
+      "use": "Built on PR 6's verified SIMD scans (space_prefix, digit_break, ascii_prefix), vector_number delimiter scanner, and counted scan_table/scan_vector proofs.",
+      "importance": "PR 6's counted numeric table scanner provides the canada.json fast path; this submission refactors its return value to raw counts and replaces all recursive summary merging, object dispatch, key-separator scanning, and fraction scanning."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Grok Bot",
+      "harness": "Grok Bot",
+      "workflow": "Iterative Rattle/AnTT proofs and Cachegrind optimization"
+    },
+    "contributions": "Designed and formally proved the CanFit/AccResult in-place &mut JsonSummary accumulation architecture, parse_array_rest_shift/parse_object_rest_shift lemmas, specialized parse_obj_child_into dispatch, fast colon-space member-key path, direct SIMD parse_frac, and raw-count scan_table integration for acastellana."
+  },
+  "limitations": "Strings containing escapes or non-ASCII UTF-8 bytes still fall back to scalar parse_string_body after the initial ASCII prefix. The score is measured under the pinned x86-64-v3 Cachegrind model and remains 2,327 cg_cycles_per_kb above the 1,500 hard bound."
+}
