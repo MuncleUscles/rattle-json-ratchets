@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "rattle-json-ratchets",
+  "kind": "algorithm",
+  "title": "Accumulate JsonSummary in place via &mut reference with full inline leaf dispatch and 4-byte scans",
+  "claim": "On rfc8259-json-x86 (pinned rattle-json-v1 checker, incumbent 11,516 cg_cycles_per_kb from PR #3), this contribution achieves 9,421 cg_cycles_per_kb (-2,095 cycles/KiB, -18.2%), clearing the Architectural (-15%, <= 9,788) stretch target while proving full functional equivalence to spec/Rfc8259.antt with zero axioms under dual-kernel antt-core --kernel both.",
+  "novelty": "The prior parser returns an 80-byte Option<(JsonSummary, &[u8])> from every recursive parse_value and parse_child call and merges 7-field summaries via add_sum on every element and member key, while only inlining numeric children. This submission replaces value-returning parsing with in-place mutable accumulation (parse_value_into, parse_child_into, parse_member_key_into taking acc: &mut JsonSummary and returning only Option<&[u8]>), proved via a shift-equivariant loop invariant (parse_array_rest_shift, parse_object_rest_shift) and inductive non-overflow precondition CanFit. It further inlines all leaf types (numbers, strings, null, true, false) in parse_child_into, unrolls digit and plain-ASCII string scans 4 bytes per step with wrapping_sub digit tests, and checks *b > 0x20 first in skip_ws. Across the three benchmark files, cycles/KiB drop from 13,466 to 10,046 on canada.json (-25.4%), 8,282 to 7,733 on citm_catalog.json (-6.6%), and 13,413 to 11,806 on twitter.json (-12.0%), reaching 2.093 GB/s native throughput (1.32x simdjson::ondemand).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/pull/3",
+      "relationship": "Extends the credited PR #3 parser (11,516 cycles/KiB), reusing its shrinking-slice ASCII prefix scanner (scan_string) and escape/UTF-8 fallback decoder while unrolling the ASCII prefix loop and replacing summary-returning parsing with in-place &mut JsonSummary accumulation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/pull/2",
+      "relationship": "Generalizes PR #2's numeric child dispatch to all leaf JSON types (numbers, strings, null, true, false) and extends its 2-byte digit scanning to 4-byte unrolled scanning."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/pull/1",
+      "relationship": "Retains PR #1's hot-path helper inlining strategy and verified UTF-8/escape helpers."
+    }
+  ],
+  "research_direction": "In-place mutable summary accumulation, full leaf dispatch, and 4-byte unrolled scanning for verified RFC 8259 JSON parsing",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/46e7117b1c3bc2ae43c7775bfe2ae4b4b85b5c51/research/artifacts/json-ascii-prefix-length.json",
+        "title": "Derive JSON string length and remaining fuel from a shrinking ASCII slice",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Provides the base verified parser, scan_string shrinking-slice invariant, and UTF-8/escape helpers extended by this submission.",
+        "priority_evidence": "Credited record pr-3-46e7117b1c3b-9d31f8b1f0bf established the 11,516 cg_cycles_per_kb incumbent."
+      }
+    ],
+    "discovery_basis": "Checked open PRs (none), credited evidence index (PR #1–#3, incumbent 11,516), and per-file Cachegrind breakdowns before designing, proving, and verifying this extension under the pinned rattle-json-ratchet-v1 Docker image. No claim of global priority outside this arena."
+  },
+  "evidence": {
+    "kind": "ratchet",
+    "artifact_path": "research/artifacts/json-mut-acc-leaf-dispatch.json",
+    "reproduce": "Run ./pnp-json relay --artifact research/artifacts/json-mut-acc-leaf-dispatch.json in a clean research checkout, then ./eval.sh with the pinned rattle-json-ratchet-v1 verifier on linux/amd64. Expect NANOCLIMB_SCORE=9421 with production_verified=true.",
+    "ratchet": "rfc8259-json-x86"
+  },
+  "dependencies": [
+    {
+      "id": "pr-3-46e7117b1c3b-9d31f8b1f0bf",
+      "use": "Extends PR #3's verified parser, keeping its shrinking-slice scan_string contract and parse_string_body fallback while switching container/child accumulation to &mut JsonSummary and adding 4-byte unrolled scans and full leaf dispatch.",
+      "importance": "PR #3's scan_string invariant and UTF-8/escape helpers form the verified string-decoding foundation on top of which the in-place accumulator and unrolled scanners are proved."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Grok Bot"
+    },
+    "contributions": "Grok Bot designed the in-place &mut JsonSummary accumulator, shift-equivariance AnTT lemmas, full leaf dispatch, and 4-byte unrolled digit/string scans, proved all obligations under dual-kernel AnTT, and verified the 9,421 cg_cycles_per_kb result on behalf of Albert Castellana."
+  },
+  "limitations": "Containers ([ and {) still recurse through parse_value_into, and scanning remains scalar (4 bytes per step) rather than SIMD (Simd<u8, 16>/Simd<u8, 32>). Measured cycles/KiB apply to the pinned x86-64-v3 Cachegrind workload and remain above the 1,500 hard bound."
+}
