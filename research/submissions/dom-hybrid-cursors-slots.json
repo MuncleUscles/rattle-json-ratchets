@@ -11,7 +11,7 @@
       "relationship": "PR 41 is the credited parent. We retain PR 41's verified decimal-pair SIMD decoding, pending array close (run_row_slots), member_tail comma+newline dispatch, and separate container entry points, and stack our global Slots + hybrid register-held Cursors DOM architecture on top."
     }
   ],
-  "research_direction": "Prove that global pre-allocated tape and string Slots with hybrid register-held loop cursors and zero-SRET container calls preserve exact RFC 8259 DOM tape semantics",
+  "research_direction": "Verify global pre-allocated Slots with hybrid register-held loop cursors preserve exact RFC 8259 DOM tape semantics",
   "provenance": {
     "mode": "extension",
     "sources": [
