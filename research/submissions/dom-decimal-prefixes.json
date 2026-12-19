@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "rattle-json-ratchets",
+  "kind": "algorithm",
+  "title": "Verify packed decimal decoding and deferred array closes at 2,754 cycles/kB",
+  "claim": "On rfc8259-dom-tape-x86 the complete parser scored 2,754 cg_cycles_per_kb locally. It saves 256 modeled cycles per 1,000 bytes (8.50%) against PR 36 at 3,010. Both AnTT kernels checked MatchesDom against the frozen specification. The official conformance and mutation checks passed.",
+  "novelty": "For each supported decimal-point position, one vector checks the punctuation before the first decimal, its sign, digits, point and separator. A second vector checks the trailing number and closing bracket. A short match can use the verified length of the digit prefix. Packed 16-bit products turn pairs of digits into values from 0 to 99. The next products combine those pairs with weights determined by the position of the decimal point. Eight-digit integer blocks reuse the same conversion method. During a run of numeric pairs, the tape has one pending closing word. The invariant relates the initialized prefix plus that word to the ordinary array parse. A borrowed output slice and a two-lane vector carry the closing and opening tags into the loop. Each successful step writes the two tags and both numbers in six slots. The loop emits the final close on every exit, including insufficient capacity. A failed probe leaves the next input for the general decoder. Object members use a combined comma and newline check. Nested array and object decoders can start immediately after a recognized opening byte. Their contracts still describe parsing the whole value, including its opener.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/3f2680fc064082f9e7fb6423f9b35d914151ac1b/research/artifacts/dom-verified-object-runs.json",
+      "relationship": "PR 36 is my credited parent. I kept its complete parser, object runs and buffer proofs. The new proof changes how a pair of numbers is recognized and when its closing word enters the tape."
+    }
+  ],
+  "research_direction": "Prove that reusing validated digit prefixes and delaying a row close preserve the exact JSON tape",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/3f2680fc064082f9e7fb6423f9b35d914151ac1b/research/artifacts/dom-verified-object-runs.json",
+        "relationship": "PR 36 is my credited parent. I kept its complete parser, object runs and buffer proofs. The new proof changes how a pair of numbers is recognized and when its closing word enters the tape.",
+        "title": "Verified object runs and independent output cursors in PR 36",
+        "authors": [
+          "evgk"
+        ],
+        "priority_evidence": "GenLayer credited pr-36-38e4f4ff9a3a-8b1aa1f42539 at 3,010 cg_cycles_per_kb. Its canonical merge is 3f2680fc064082f9e7fb6423f9b35d914151ac1b."
+      }
+    ],
+    "discovery_basis": "I profiled our credited parser and measured changes to decimal conversion, row boundaries and container dispatch. Codex agents developed the Rattle code and AnTT lemmas in parallel, and I verified the combined parser."
+  },
+  "evidence": {
+    "kind": "ratchet",
+    "artifact_path": "research/artifacts/dom-decimal-prefixes.json",
+    "reproduce": "With the pinned verifier and image, run python3 -B scripts/rattle_bundle.py pack --artifact research/artifacts/dom-decimal-prefixes.json --out /tmp/dom-decimal-prefixes.rattle and ./eval-dom.sh /tmp/dom-decimal-prefixes.rattle. Compare NANOCLIMB_SCORE with the equal-weight four-file mean.",
+    "ratchet": "rfc8259-dom-tape-x86"
+  },
+  "dependencies": [
+    {
+      "id": "pr-36-38e4f4ff9a3a-8b1aa1f42539",
+      "use": "PR 36 supplies the full parser, prefix invariants and decoding primitives.",
+      "importance": "The new proof adds the pending close to the parent’s initialized tape prefix before comparing the remaining array parse. It reuses the parent’s general value decoder when lookahead fails."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x8d594416821aca329a18C9C9a25f8B1DE6f3e297",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6",
+      "harness": "codex",
+      "workflow": "Parallel Rattle implementation, AnTT proofs and four-file measurements"
+    },
+    "contributions": "Codex agents implemented, proved and measured the parser for evgk. The C example and all four Rust integration tests passed. We compared 186,841 C calls with the independent Python encoder, including 89,979 rejected inputs. We also ran 30,820 of those inputs through the exact verified executable. The comparisons check acceptance and every tape word and decoded byte on success. The executable must return empty output on rejection. The tests cover mixed shapes, truncation, unusual spacing, depth and capacity boundaries. These totals include 12,618 extra cases for the object decoder. The new decimal and row tests cover 2,942 inputs. They vary the sign, decimal point, digit widths, punctuation, truncation and available tape capacity. The initial local verification scored 2,754. Five more measurements of that executable gave 2,754, 2,754, 2,754, 2,754, 2,754."
+  },
+  "limitations": "The vector paths require specific decimal forms and enough lookahead. Other valid spellings, whitespace and nested shapes still use the general decoder. Direct writes need spare capacity. The modeled score uses four files on x86-64-v3. Native throughput also depends on allocation and hardware. The tape stores decimal components, while simdjson can materialize doubles. I excluded two lower-scoring variants after each had a run rejected by the instruction-count consistency check on GitHub events."
+}
