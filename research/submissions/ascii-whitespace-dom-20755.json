@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "rattle-json-ratchets",
+  "kind": "algorithm",
+  "title": "Optimize ASCII string bodies and whitespace runs in DOM Tape parsing",
+  "claim": "The RFC 8259 DOM Tape artifact reached 20,755 cg_cycles_per_kb in the pinned checker local diagnostic, compared with the 22,664 incumbent (8.42% reduction). The frozen spec, contracts and proof modules remain unchanged. The local run completed dual-kernel checking, conformance and salted corpus tests, and Cachegrind scoring. Hosted preflight is required for an official score.",
+  "novelty": "Skip runs of four or eight ASCII spaces with bounded slice patterns; otherwise use the original whitespace scanner. In string bodies, after excluding quotes and backslashes, append valid plain ASCII directly, retaining the original escape and UTF-8 paths. This reduces repeated branching and helper calls without changing tape or string representation.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/main/candidate/dom_parser.rattle",
+      "relationship": "Starting implementation and frozen contracts."
+    }
+  ],
+  "research_direction": "Verified RFC 8259 DOM Tape parser throughput (whitespace and ASCII string scanning).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/main/candidate/dom_parser.rattle",
+        "title": "Verified DOM Tape starter",
+        "authors": [
+          "rattle-json-ratchets contributors"
+        ],
+        "relationship": "Starting implementation and proof modules.",
+        "priority_evidence": "Public incumbent and score history in scores-dom.json."
+      }
+    ],
+    "discovery_basis": "Started from the frozen spec and incumbent code, measured the original at 22,664, evaluated bounded loop changes using the pinned local diagnostic, and retained the lowest passing candidate. Checked public numeric score history and open PR titles; no claim of exhaustive prior-art search or priority."
+  },
+  "evidence": {
+    "kind": "ratchet",
+    "artifact_path": "research/artifacts/ascii-whitespace-dom-20755.json",
+    "reproduce": "pnp check research/submissions/ascii-whitespace-dom-20755.json; pnp preflight PR_NUMBER --wait runs the pinned isolated rattle-json-dom-v1 verifier and four-corpus benchmark. Local diagnostic measured canada 27257, citm 12149, github_events 22373, twitter 21243 cg_cycles_per_kb.",
+    "ratchet": "rfc8259-dom-tape-x86"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xdf951C890dC37866a752306B5164924cae3334B7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Contributor directed the effort. ChatGPT/Codex implemented and tested the bounded scanning optimizations using the published incumbent and pinned proof/benchmark tools."
+  },
+  "limitations": "Local diagnostic only pending hosted isolated preflight. Score is specific to the pinned Cachegrind corpus, not native wall-clock performance; no hard-bound or global optimality claim."
+}
