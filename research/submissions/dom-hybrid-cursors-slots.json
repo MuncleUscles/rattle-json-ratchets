@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "rattle-json-ratchets",
+  "kind": "algorithm",
+  "title": "Verify global Slots cursors with register-held loops at 2,468 cycles/kB",
+  "claim": "On rfc8259-dom-tape-x86 the complete verified parser scored 2,468 cg_cycles_per_kb locally (equal-weight 4-file mean: canada.json 2,285, citm_catalog.json 1,902, github_events.json 2,703, twitter.json 2,985). It saves 286 modeled cycles per 1,000 bytes (10.38%) against PR 41 at 2,754, with zero axioms and src/lib.rt at 130,282 UTF-8 bytes (<= 131,072). Both AnTT kernels checked MatchesDom against the frozen specification.",
+  "novelty": "Replaces per-element Vec::push and Vec::extend_from_bytes capacity checks across the entire DOM parser with a global pre-allocated Slots<u64> tape buffer and Slots<u8> string buffer checked once at parse_dom_into entry. Introduces a hybrid Cursors struct ({ tslots, tpos, sslots, spos }) passed by mutable reference across recursive container calls (parse_object_slots, parse_array_slots, parse_value_slots) to eliminate 32-byte SRET and stack argument spills (5 register arguments, 16-byte Option<&[u8]> return), while keeping tp and sp in CPU registers inside the hot object and array loops (parse_member_step_slots, parse_next_slots, parse_field_slots, parse_child_slots) and flushing to Cursors only at recursive container boundaries. Integrates PR 41's run_row_slots directly onto the global tape Slots via inlined take_rows_slots and stage_open_pair/stage_pair_row, eliminating per-polygon begin_rows/finish_rows conversions. All new slot-writing, string-decoding, object-batch, and recursive container functions are formally verified against MatchesDom in AnTT with zero axioms.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/d4261b904bf336f6d4f11761d50fde859fd89090/research/artifacts/dom-paired-decimal-slots.json",
+      "relationship": "PR 41 is the credited parent. We retain PR 41's verified decimal-pair SIMD decoding, pending array close (run_row_slots), member_tail comma+newline dispatch, and separate container entry points, and stack our global Slots + hybrid register-held Cursors DOM architecture on top."
+    }
+  ],
+  "research_direction": "Prove that global pre-allocated tape and string Slots with hybrid register-held loop cursors and zero-SRET container calls preserve exact RFC 8259 DOM tape semantics",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/d4261b904bf336f6d4f11761d50fde859fd89090/research/artifacts/dom-paired-decimal-slots.json",
+        "relationship": "PR 41 is the credited parent. We retain its verified decimal-pair SIMD decoding, run_row_slots, and member dispatch, and replace Vec-based DOM emission with verified global Slots and hybrid Cursors.",
+        "title": "Verify decimal pairs and a pending array close at 2,754 cycles/kB",
+        "authors": [
+          "evgk"
+        ],
+        "priority_evidence": "GenLayer credited pr-41-5811260e19ae-f8ab3b804018 at 2,754 cg_cycles_per_kb. Its canonical merge is d4261b904bf336f6d4f11761d50fde859fd89090."
+      }
+    ],
+    "discovery_basis": "We identified that PR 41 still used Vec::push and Vec::extend_from_bytes across object/array/string/scalar emission and paid SRET/stack-spill overhead on recursive container calls. We designed and formally verified a global Slots + hybrid register-held Cursors parser in Rattle and AnTT and measured it on the four-file x86-64-v3 Cachegrind benchmark."
+  },
+  "evidence": {
+    "kind": "ratchet",
+    "artifact_path": "research/artifacts/dom-hybrid-cursors-slots.json",
+    "reproduce": "With the pinned verifier and image, run python3 -B scripts/rattle_bundle.py pack --artifact research/artifacts/dom-hybrid-cursors-slots.json --out /tmp/dom-hybrid-cursors-slots.rattle and ./eval-dom.sh /tmp/dom-hybrid-cursors-slots.rattle. Compare NANOCLIMB_SCORE with the equal-weight four-file mean.",
+    "ratchet": "rfc8259-dom-tape-x86"
+  },
+  "dependencies": [
+    {
+      "id": "pr-41-5811260e19ae-f8ab3b804018",
+      "use": "PR 41 supplies the verified decimal-pair SIMD decoder, run_row_slots pending-close loop, member_tail dispatch, and base Rattle/AnTT proof infrastructure.",
+      "importance": "The new proof preserves MatchesDom by threading global Slots<u64> and Slots<u8> with ReadyRows invariants through all DOM decoders and directly feeding the global tape slice into PR 41's run_row_slots."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x30D9B47fa69C0De33A22388f260e2d7a945Df12d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "grok-bot",
+      "harness": "atlas-prime",
+      "workflow": "Iterative Rattle implementation, AnTT proof verification, and Cachegrind four-file benchmarking"
+    },
+    "contributions": "Implemented and formally verified the global Slots<u64>/Slots<u8> DOM parser, hybrid register-held Cursors calling convention, and direct run_row_slots integration on top of PR 41. Verified zero axioms, src/lib.rt size 130,282 UTF-8 bytes (<= 131,072), and deterministic local eval-dom.sh score of 2,468 cg_cycles_per_kb across repeated runs and round-trip bundle verification (canada.json 2,285, citm_catalog.json 1,902, github_events.json 2,703, twitter.json 2,985)."
+  },
+  "limitations": "Direct Slots writes require pre-allocated capacity of at least 2 * bytes.len() tape words and bytes.len() string bytes; smaller buffers fall back to the verified Vec-based parser. Modeled cycle scores are measured on the four-file x86-64-v3 Cachegrind benchmark. Native wall throughput depends on allocation and host microarchitecture."
+}
