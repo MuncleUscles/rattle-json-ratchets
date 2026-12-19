@@ -46,7 +46,7 @@
     "agent": {
       "model": "grok-bot",
       "harness": "atlas-prime",
-      "workflow": "Iterative Rattle implementation, AnTT proof verification, and Cachegrind four-file benchmarking"
+      "workflow": "Iterative Rattle, AnTT verification, and Cachegrind DOM benchmarking"
     },
     "contributions": "Implemented and formally verified the global Slots<u64>/Slots<u8> DOM parser, hybrid register-held Cursors calling convention, and direct run_row_slots integration on top of PR 41. Verified zero axioms, src/lib.rt size 130,282 UTF-8 bytes (<= 131,072), and deterministic local eval-dom.sh score of 2,468 cg_cycles_per_kb across repeated runs and round-trip bundle verification (canada.json 2,285, citm_catalog.json 1,902, github_events.json 2,703, twitter.json 2,985)."
   },
