@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "rattle-json-ratchets",
+  "kind": "algorithm",
+  "title": "DOM Tape: 10-digit fractional chunks and inlined string/whitespace helpers (10,816 cycles/KiB)",
+  "claim": "The pinned rattle-json-dom-v1 verifier passed this rfc8259-dom-tape-x86 candidate at 10816 cg_cycles_per_kb across all four files, down from 11122 for the verified PR 21 artifact (dom-frac5-utf8) and 22664 for the starter. Changes on top of PR 21: (1) scan_frac_digits tries a 10-digit chunk first (mant < 1_844_674_407, exp_b >= EXP10_MIN_BIASED + 10) before the 5/4/3/2-digit chunks, so canada 15-digit fractions finish in two chunks (10+5); (2) parse_string_body_into, skip_general_ws, parse_escape_into, take_utf8_2_into and take_utf8_4_into are inlined, and the 2/4-byte UTF-8 paths copy with extend_from_slice where applicable. Per-file Cachegrind scores: canada.json 17860, twitter.json 10456, github_events.json 8420, citm_catalog.json 6531. The parser still emits the reference tape and string bytes and clears both outputs on failure.",
+  "novelty": "Extends PR 21 (dom-frac5-utf8) with a 10-digit fractional chunk ahead of the 5/4/3/2-digit chunks and with inlined string/whitespace helpers. The 10-digit guard implies the product cannot overflow and every intermediate digit step satisfies can_push_digit. No new spec definitions; the AnTT proofs discharge automatically.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/pull/21",
+      "relationship": "dom-frac5-utf8 (credited, 11122): 5-digit chunks and 3-byte UTF-8 slice copy; this rung adds 10-digit chunks and more inlining."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/pull/20",
+      "relationship": "dom-frac-tail (credited, 11422): 3/2-digit fractional tail chunks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/pull/17",
+      "relationship": "dom-scalar-children (credited, 11929): scalar child dispatch."
+    }
+  ],
+  "research_direction": "Verified DOM Tape fractional digit chunks (10-digit) and inlined string/whitespace helpers.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/research/research/artifacts/dom-frac5-utf8.json",
+        "title": "dom-frac5-utf8 (PR 21, credited 11122)",
+        "authors": [
+          "keyneszeng"
+        ],
+        "relationship": "I extended my own PR 21 DOM Tape parser with a 10-digit fractional chunk and inlined string/whitespace helpers.",
+        "priority_evidence": "Public verified record for PR 21 predates this extension."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/research/research/artifacts/dom-frac-tail.json",
+        "title": "dom-frac-tail (PR 20, credited 11422)",
+        "authors": [
+          "keyneszeng"
+        ],
+        "relationship": "PR 20 introduced the 3/2-digit fractional tail chunks.",
+        "priority_evidence": "Public verified record for PR 20 predates this extension."
+      }
+    ],
+    "discovery_basis": "canada.json 15/14-digit fractional tails and the string/whitespace helper call overhead were the largest remaining costs; local isolated eval-dom.sh runs confirmed 10816."
+  },
+  "evidence": {
+    "kind": "ratchet",
+    "artifact_path": "research/artifacts/dom-frac10-inline.json",
+    "reproduce": "pnp check research/submissions/dom-frac10-inline.json runs the <5ms static Rattle/AnTT anti-slop gate and, with rattle + antt + antt-core installed locally, runs the local rattle-json-dom-v1 diagnostic; pnp preflight PR_NUMBER --wait runs the pinned isolated x86-64 verifier & benchmark.",
+    "ratchet": "rfc8259-dom-tape-x86"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xDC66E46c68fa005D6fa1d75637453dBedF048471",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "instabox",
+      "model": "deepseek"
+    },
+    "contributions": "Implemented the 10-digit fractional chunk and inlined the string/whitespace helpers; verified with the pinned isolated verifier."
+  },
+  "limitations": "Incremental rung over PR 21 (10816 vs 11122, -2.75%); does not reach the Leap tier (<=10454). Leaves the 5/4/3/2-digit tail chunks and the integer-digit loop unchanged."
+}
