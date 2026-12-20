@@ -13,19 +13,25 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "Resume numeric runs after mixed values and batch string escapes at 4,482 cycles/kB",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "475",
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "95",
+      "reserveSettled": true,
       "impact": null,
       "dependencies": [
         "pr-58-988ddbba5b0d-445d6ae44505"
       ],
       "report": "reports/pr-59-0f4c7f0f5a8b-8c4652d9b7a5.json",
       "run": "https://github.com/MuncleUscles/rattle-json-ratchets/actions/runs/50574233709",
-      "updatedAt": "2026-12-20T04:19:41.335Z",
+      "updatedAt": "2026-12-20T04:19:44.557Z",
       "commentId": 7880241283,
       "githubAuthorId": 7331668,
       "prCreatedAt": "2026-12-20T04:05:17Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-20T04:19:44.557Z"
     },
     {
       "id": "pr-58-988ddbba5b0d-445d6ae44505",
