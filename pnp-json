@@ -50,39 +50,46 @@ case "$CMD" in
     python3 -B "$HERE/scripts/rattle_bundle.py" unpack "$SRC" --target "$TARGET_ID" --out-artifact "$OUT"
     echo "Packed $SRC -> $OUT (target: $TARGET_ID)"
     ;;
-  relay-dom)
+  relay-dom|relay-dom-v2)
+    WANT_V1_ONLY=0
+    if [[ "${1:-}" == "--v1" ]]; then
+      WANT_V1_ONLY=1
+    fi
     if ! git -C "$HERE" rev-parse --verify -q origin/research >/dev/null 2>&1; then
       git -C "$HERE" fetch -q origin research >/dev/null 2>&1 || true
     fi
-    python3 -B - "$HERE" <<'PY'
+    python3 -B - "$HERE" "$WANT_V1_ONLY" <<'PY'
 import importlib.util, json, subprocess, sys
 from pathlib import Path
 
 repo = Path(sys.argv[1])
+v1_only = sys.argv[2] == "1"
 spec = importlib.util.spec_from_file_location("rb", str(repo / "scripts" / "rattle_bundle.py"))
 rb = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rb)
 
 commits = subprocess.check_output(
-    ["git", "-C", str(repo), "log", "origin/research", "-n", "40", "--format=%H", "--", "research/artifacts"],
+    ["git", "-C", str(repo), "log", "origin/research", "-n", "60", "--format=%H", "--", "research/artifacts"],
     text=True,
 ).splitlines()
-for sha in commits:
-    files = subprocess.check_output(
-        ["git", "-C", str(repo), "diff-tree", "--no-commit-id", "--name-only", "-r", "-m", sha, "--", "research/artifacts"],
-        text=True,
-    ).splitlines()
-    for rel in files:
-        if not rel.endswith(".json"):
-            continue
-        art = json.loads(subprocess.check_output(["git", "-C", str(repo), "show", f"origin/research:{rel}"], text=True))
-        if art.get("target") == "rfc8259-dom-tape-x86":
-            slug = Path(rel).stem
-            out = repo / "candidate" / "dom_parser.rattle"
-            out.write_text(rb.pack_rattle_text(art), encoding="utf-8")
-            print(json.dumps({"target": "rfc8259-dom-tape-x86", "incumbent_slug": slug, "incumbent_commit": sha, "written": str(out)}, indent=2))
-            sys.exit(0)
-raise SystemExit("No rfc8259-dom-tape-x86 incumbent found on origin/research")
+targets = ("rfc8259-dom-tape-x86",) if v1_only else ("rfc8259-dom-tape-x86-v2", "rfc8259-dom-tape-x86")
+for target_id in targets:
+    for sha in commits:
+        files = subprocess.check_output(
+            ["git", "-C", str(repo), "diff-tree", "--no-commit-id", "--name-only", "-r", "-m", sha, "--", "research/artifacts"],
+            text=True,
+        ).splitlines()
+        for rel in files:
+            if not rel.endswith(".json"):
+                continue
+            art = json.loads(subprocess.check_output(["git", "-C", str(repo), "show", f"origin/research:{rel}"], text=True))
+            if art.get("target") == target_id:
+                slug = Path(rel).stem
+                out = repo / "candidate" / "dom_parser.rattle"
+                out.write_text(rb.pack_rattle_text(art), encoding="utf-8")
+                print(json.dumps({"target": target_id, "incumbent_slug": slug, "incumbent_commit": sha, "written": str(out)}, indent=2))
+                sys.exit(0)
+raise SystemExit("No DOM incumbent found on origin/research")
 PY
     ;;
   relay)

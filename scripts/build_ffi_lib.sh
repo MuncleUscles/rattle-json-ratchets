@@ -7,7 +7,7 @@
 #   - Local `RATCHET_BIN` (`rattle`) + `RATCHET_PREBUILT` (`prebuilt/`).
 #
 # Usage:
-#   ./scripts/build_ffi_lib.sh                         # Builds latest credited rfc8259-dom-tape-x86 parser on origin/research (falls back to candidate/dom_parser.rattle)
+#   ./scripts/build_ffi_lib.sh                         # Builds latest credited rfc8259-dom-tape-x86-v2 / v1 parser on origin/research (falls back to candidate/dom_parser.rattle)
 #   ./scripts/build_ffi_lib.sh --starter               # Builds candidate/dom_parser.rattle
 #   ./scripts/build_ffi_lib.sh [path/to/parser.rattle] # Builds an explicit .rattle bundle, artifact .json, or crate directory
 set -euo pipefail
@@ -36,26 +36,27 @@ from pathlib import Path
 repo = sys.argv[1]
 out_path = Path(sys.argv[2])
 commits = subprocess.check_output(
-    ["git", "-C", repo, "log", "origin/research", "-n", "40", "--format=%H", "--", "research/artifacts"],
+    ["git", "-C", repo, "log", "origin/research", "-n", "60", "--format=%H", "--", "research/artifacts"],
     text=True,
 ).splitlines()
-for sha in commits:
-    files = subprocess.check_output(
-        ["git", "-C", repo, "diff-tree", "--no-commit-id", "--name-only", "-r", "-m", sha, "--", "research/artifacts"],
-        text=True,
-    ).splitlines()
-    for rel in files:
-        if not rel.endswith(".json"):
-            continue
-        try:
-            raw = subprocess.check_output(["git", "-C", repo, "show", f"origin/research:{rel}"], text=True)
-            art = json.loads(raw)
-        except Exception:
-            continue
-        if art.get("target") == "rfc8259-dom-tape-x86" and isinstance(art.get("source"), str):
-            out_path.write_text(art["source"], encoding="utf-8")
-            print(f"origin/research:{rel}")
-            sys.exit(0)
+for target_id in ("rfc8259-dom-tape-x86-v2", "rfc8259-dom-tape-x86"):
+    for sha in commits:
+        files = subprocess.check_output(
+            ["git", "-C", repo, "diff-tree", "--no-commit-id", "--name-only", "-r", "-m", sha, "--", "research/artifacts"],
+            text=True,
+        ).splitlines()
+        for rel in files:
+            if not rel.endswith(".json"):
+                continue
+            try:
+                raw = subprocess.check_output(["git", "-C", repo, "show", f"origin/research:{rel}"], text=True)
+                art = json.loads(raw)
+            except Exception:
+                continue
+            if art.get("target") == target_id and isinstance(art.get("source"), str):
+                out_path.write_text(art["source"], encoding="utf-8")
+                print(f"origin/research:{rel} ({target_id} @ {sha[:12]})")
+                sys.exit(0)
 sys.exit(1)
 PY
 }
