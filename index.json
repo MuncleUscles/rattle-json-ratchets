@@ -13,19 +13,25 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "Resume partially decoded keys and group decimal digits at 5,283 cycles/kB",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "475",
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "95",
+      "reserveSettled": true,
       "impact": null,
       "dependencies": [
         "pr-54-707c818cd39d-642b07d96442"
       ],
       "report": "reports/pr-55-0f8f6ca934f9-2334f2ac05db.json",
       "run": "https://github.com/MuncleUscles/rattle-json-ratchets/actions/runs/50566944243",
-      "updatedAt": "2026-12-20T02:42:15.539Z",
+      "updatedAt": "2026-12-20T02:42:18.947Z",
       "commentId": 7879044106,
       "githubAuthorId": 7331668,
       "prCreatedAt": "2026-12-20T02:27:39Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-20T02:42:18.947Z"
     },
     {
       "id": "pr-54-707c818cd39d-642b07d96442",
