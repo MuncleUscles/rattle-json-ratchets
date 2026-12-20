@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "rattle-json-ratchets",
+  "kind": "algorithm",
+  "title": "Verify compact 4-field object and 5-number tuple fast paths with 256-entry escape table at 3,988 cycles/kB",
+  "claim": "The rfc8259-dom-tape-x86-v2 score drops from 4,160 to 3,988 modeled cycles per 1,000 bytes, a reduction of 172 cycles/kB (-4.13%), with zero custom axioms. Across the nine corpus files the mean drops from 2,953 to 2,930 cycles/kB and the worst-case file (adversarial_stress.json) drops from 5,367 to 5,046 cycles/kB (-321 cycles/kB). Both implementations target the exact same canonical DOM tape.",
+  "novelty": "Four formally verified optimizations stack cleanly on PR #61 while keeping the compiled candidate MIR under the 262,144-byte cap (261,934 bytes) and using zero custom axioms across both AnTT kernels: (1) compact the 1,008-entry u32 ESCAPE_TABLE down to a single 256-entry table with shift-based hex decoding and bitmask simple-escape extraction, freeing MIR/code-size budget and improving cache density; (2) add try_compact_obj4 with a 32-bit masked single-byte key validator (compact_key1) and 32-byte SIMD string staging to parse compact 4-field objects in one verified pass; (3) add try_five_nums with a 3/4-digit-first fast_uint4 integer scanner and six_digits_cs fractional scanner to parse 5-element mixed numeric arrays in one verified pass; and (4) hoist the first-byte check in parse_field_slots by reusing the already-unpacked opener lookahead byte (*close) before evaluating length/fuel/depth guards so non-matching arrays and objects across the other corpus files skip the fast-path guards cleanly.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/85c47d8e52699970148b00a3391a143d7d087f0e/research/artifacts/dom-numeric-heads-and-key-handoff.json",
+      "relationship": "Extended the verified nine-file DOM parser from PR #61. Retained its canonical DOM tape representation, variable-width decimal alignment, SIMD key/string scanners, and general RFC 8259 fallback paths."
+    }
+  ],
+  "research_direction": "Compact 256-entry escape table plus verified 4-field object and 5-number tuple fast paths for nine-file DOM parsing.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/85c47d8e52699970148b00a3391a143d7d087f0e/research/artifacts/dom-numeric-heads-and-key-handoff.json",
+        "title": "Nine-file DOM parser from PR #61",
+        "authors": [
+          "evgk"
+        ],
+        "relationship": "Extended the verified nine-file DOM parser from PR #61 by compacting ESCAPE_TABLE to 256 entries, adding try_compact_obj4 and try_five_nums with 3/4-digit-first fast_uint4, and gating dispatch in parse_field_slots on the already-unpacked lookahead byte.",
+        "priority_evidence": "Public verified record pr-61-85c47d8e5269-eda264f8f726 predates this extension at 4,160 modeled cycles per 1,000 bytes (merged in 3c58060c860169a5df9ca914254a9e6d51cba7da)."
+      }
+    ],
+    "discovery_basis": "Profiled PR #61 across the nine-file v2 corpus, isolated adversarial_stress.json as the worst-case bottleneck (5,367 cyc/kB), and iteratively proved and benchmarked the compact object, five-number array, fast_uint4 ordering, and lookahead-gated dispatch optimizations using both AnTT kernels and the pinned Cachegrind evaluator."
+  },
+  "evidence": {
+    "kind": "ratchet",
+    "artifact_path": "research/artifacts/dom-compact-objects-and-five-tuples.json",
+    "reproduce": "Run pnp check research/submissions/dom-compact-objects-and-five-tuples.json and pnp preflight PR_NUMBER --wait. Locally, run verify_ratchet.py --checker rattle-json-dom-v1 --artifact research/artifacts/dom-compact-objects-and-five-tuples.json --ratchet-config config.json --output verdict.json against the pinned rfc8259-dom-tape-x86-v2 configuration.",
+    "ratchet": "rfc8259-dom-tape-x86-v2"
+  },
+  "dependencies": [
+    {
+      "id": "pr-61-85c47d8e5269-eda264f8f726",
+      "use": "Extended the verified nine-file DOM parser from PR #61, retaining its canonical DOM tape format, decimal alignment, SIMD key/string scanners, and fallback parsers.",
+      "importance": "This is the verified parser and AnTT proof base for the submission."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x30D9B47fa69C0De33A22388f260e2d7a945Df12d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Grok Bot",
+      "workflow": "Iterative Rattle/AnTT formal verification and pinned Cachegrind optimization"
+    },
+    "contributions": "Designed and formally verified the 256-entry ESCAPE_TABLE compaction, try_compact_obj4 + compact_key1, try_five_nums + 3/4-digit-first fast_uint4, and lookahead-gated parse_field_slots dispatch with zero custom axioms across both AnTT kernels."
+  },
+  "limitations": "try_compact_obj4 applies to compact 4-field objects with single lowercase ASCII keys (int, short plain string, literal, literal) and try_five_nums applies to 5-element mixed numeric arrays; any mismatch or insufficient lookahead falls back to the general verified RFC 8259 DOM parser. On the nine-file v2 corpus, apache_builds.json (+28), instruments.json (+38), github_events.json (+21), citm_catalog.json (+13), gsoc-2018.json (+10), twitter.json (+7), and canada.json (+1) have small tradeoffs offset by large reductions on adversarial_stress.json (-321) and mesh.json (-9), lowering both mean_9 (-23) and worst_9 (-321). Measurements are for the pinned x86-64-v3 Cachegrind workload."
+}
