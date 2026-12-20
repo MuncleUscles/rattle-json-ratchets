@@ -13,19 +13,25 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "Verify compact 4-field object and 5-number tuple fast paths with 256-entry escape table at 3,988 cycles/kB",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "150",
+      "awardBudget": "150",
+      "initialPaid": "120",
+      "impactReserve": "30",
+      "reserveReturned": "30",
+      "reserveSettled": true,
       "impact": null,
       "dependencies": [
         "pr-61-85c47d8e5269-f5f28dbf63f2"
       ],
       "report": "reports/pr-66-00fd9c21813b-5d86c324837b.json",
       "run": "https://github.com/MuncleUscles/rattle-json-ratchets/actions/runs/50639210877",
-      "updatedAt": "2026-12-20T14:58:29.253Z",
+      "updatedAt": "2026-12-20T14:58:32.275Z",
       "commentId": 7888700860,
       "githubAuthorId": 210433656,
       "prCreatedAt": "2026-12-20T14:39:46Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-20T14:58:32.275Z"
     },
     {
       "id": "pr-50-4ce3827d5ba2-80080a5bfcdb",
