@@ -13,13 +13,15 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "Parse string arrays and short numeric rows in runs at 3,477 modeled cycles/kB",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-68-88e9ddec7d5d-888ad9420267"
+      ],
       "report": "reports/pr-69-b0e1b90c3dad-0a9d9f03f159.json",
       "run": "https://github.com/MuncleUscles/rattle-json-ratchets/actions/runs/50683110201",
-      "updatedAt": "2026-12-20T21:40:37.791Z",
+      "updatedAt": "2026-12-20T21:40:40.954Z",
       "commentId": 7895009868,
       "githubAuthorId": 7331668,
       "prCreatedAt": "2026-12-20T21:31:18Z",
