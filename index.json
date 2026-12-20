@@ -13,7 +13,7 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "Batch two-byte UTF-8 and validate adjacent JSON numbers at 3,632 modeled cycles/kB",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-68-88e9ddec7d5d-888ad9420267.json",
       "run": "https://github.com/MuncleUscles/rattle-json-ratchets/actions/runs/50663653499",
-      "updatedAt": "2026-12-20T18:37:24.782Z",
+      "updatedAt": "2026-12-20T18:37:28.121Z",
       "commentId": 7892203478,
       "githubAuthorId": 7331668,
       "prCreatedAt": "2026-12-20T18:27:26Z",
