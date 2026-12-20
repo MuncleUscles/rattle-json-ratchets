@@ -13,19 +13,25 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "Continue nested numeric arrays without replaying their prefixes at 4,649 cycles/kB",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "325",
+      "awardBudget": "325",
+      "initialPaid": "260",
+      "impactReserve": "65",
+      "reserveReturned": "65",
+      "reserveSettled": true,
       "impact": null,
       "dependencies": [
         "pr-57-807aaf129f60-38e955cc6042"
       ],
       "report": "reports/pr-58-988ddbba5b0d-445d6ae44505.json",
       "run": "https://github.com/MuncleUscles/rattle-json-ratchets/actions/runs/50574233709",
-      "updatedAt": "2026-12-20T03:58:01.662Z",
+      "updatedAt": "2026-12-20T03:58:04.774Z",
       "commentId": 7879965165,
       "githubAuthorId": 7331668,
       "prCreatedAt": "2026-12-20T03:42:47Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-20T03:58:04.774Z"
     },
     {
       "id": "pr-57-807aaf129f60-38e955cc6042",
