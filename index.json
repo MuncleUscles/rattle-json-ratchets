@@ -13,19 +13,25 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "Verify 16-pair table run loop and 3-slot triple record series for Stage 2 JSON summaries",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "475",
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "95",
+      "reserveSettled": true,
       "impact": null,
       "dependencies": [
         "pr-45-38511adfc76e-4482806ff637"
       ],
       "report": "reports/pr-50-4ce3827d5ba2-80080a5bfcdb.json",
       "run": "https://github.com/MuncleUscles/rattle-json-ratchets/actions/runs/50588936711",
-      "updatedAt": "2026-12-20T06:23:51.439Z",
+      "updatedAt": "2026-12-20T06:23:54.539Z",
       "commentId": 7881717768,
       "githubAuthorId": 210433656,
       "prCreatedAt": "2026-12-19T22:24:12Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-20T06:23:54.539Z"
     },
     {
       "id": "pr-61-85c47d8e5269-f5f28dbf63f2",
