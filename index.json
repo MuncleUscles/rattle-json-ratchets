@@ -13,13 +13,15 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "Verify compact 4-field object and 5-number tuple fast paths with 256-entry escape table at 3,988 cycles/kB",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-61-85c47d8e5269-f5f28dbf63f2"
+      ],
       "report": "reports/pr-66-00fd9c21813b-5d86c324837b.json",
       "run": "https://github.com/MuncleUscles/rattle-json-ratchets/actions/runs/50639210877",
-      "updatedAt": "2026-12-20T14:51:50.178Z",
+      "updatedAt": "2026-12-20T14:51:54.287Z",
       "commentId": 7888700860,
       "githubAuthorId": 210433656,
       "prCreatedAt": "2026-12-20T14:39:46Z",
