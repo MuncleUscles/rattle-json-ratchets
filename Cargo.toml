@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/rattle-json-rs"]
+resolver = "2"

@@ -1,11 +1,17 @@
 name: Publish prebuilt FFI library
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '12,42 * * * *'
   push:
     branches:
-      - research
+      - main
     paths:
-      - 'research/artifacts/**'
+      - 'crates/rattle-json-rs/**'
+      - 'ffi/rattle_json_ffi/**'
+      - 'include/rattle_json.h'
+      - 'scripts/build_ffi_lib.sh'
+      - '.github/workflows/publish-ffi-lib.yml'
 
 permissions:
   contents: write
@@ -23,24 +29,45 @@ jobs:
       - name: Checkout repository (main FFI harness)
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ github.event_name == 'push' && 'main' || github.ref_name }}
+          ref: main
           fetch-depth: 1
 
       - name: Fetch latest credited research frontier history
+        id: frontier
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git fetch --depth=100 origin research:refs/remotes/origin/research || true
+          RESEARCH_SHA="$(git rev-parse origin/research 2>/dev/null || echo none)"
+          MAIN_SHA="$(git rev-parse HEAD)"
+          STAMP="research_head=${RESEARCH_SHA} main_head=${MAIN_SHA}"
+          echo "research_sha=${RESEARCH_SHA}" >> "$GITHUB_OUTPUT"
+          echo "stamp=${STAMP}" >> "$GITHUB_OUTPUT"
+          if [[ "${{ github.event_name }}" == "schedule" ]]; then
+            NOTES="$(gh release view ffi-latest --json body -q .body 2>/dev/null || true)"
+            if [[ "$NOTES" == *"research_head=${RESEARCH_SHA}"* ]]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "ffi-latest already matches origin/research (${RESEARCH_SHA}); skipping scheduled rebuild."
+              exit 0
+            fi
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
 
       - name: Authenticate with GHCR for pinned Rattle toolchain image
+        if: steps.frontier.outputs.skip != 'true'
         run: |
           echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin || true
 
       - name: Build librattle_json.so from latest verified frontier
+        if: steps.frontier.outputs.skip != 'true'
         run: ./scripts/build_ffi_lib.sh --latest
 
       - name: Verify built librattle_json.so against Rust DOM and serde corpus suite
+        if: steps.frontier.outputs.skip != 'true'
         run: cargo test --manifest-path crates/rattle-json-rs/Cargo.toml --release
 
       - name: Package release asset and SHA-256 checksum
+        if: steps.frontier.outputs.skip != 'true'
         run: |
           mkdir -p dist
           cp build/lib/librattle_json.so dist/librattle_json-x86_64-linux.so
@@ -52,14 +79,18 @@ jobs:
           )
 
       - name: Upload rolling ffi-latest GitHub Release assets
+        if: steps.frontier.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          NOTES="Rolling x86-64 Linux (x86-64-v3 AVX2) prebuilt librattle_json.so compiled from the latest AnTT/Rattle-verified Universal 9-File DOM Tape parser frontier (${{ steps.frontier.outputs.stamp }})."
           if ! gh release view ffi-latest >/dev/null 2>&1; then
             gh release create ffi-latest \
               --target main \
               --title "Prebuilt librattle_json FFI (rolling latest)" \
-              --notes "Rolling x86-64 Linux (x86-64-v3 AVX2) prebuilt librattle_json.so compiled from the latest AnTT/Rattle-verified DOM Tape parser frontier."
+              --notes "$NOTES"
+          else
+            gh release edit ffi-latest --notes "$NOTES"
           fi
           gh release upload ffi-latest \
             dist/librattle_json-x86_64-linux.so \
