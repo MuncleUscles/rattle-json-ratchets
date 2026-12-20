@@ -13,7 +13,7 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "Skip truncated fraction tails in blocks and share string output at 4,311 cycles/kB",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-60-4b100322066a-caab6178156d.json",
       "run": "https://github.com/MuncleUscles/rattle-json-ratchets/actions/runs/50583633687",
-      "updatedAt": "2026-12-20T05:05:54.940Z",
+      "updatedAt": "2026-12-20T05:05:57.962Z",
       "commentId": 7880849578,
       "githubAuthorId": 7331668,
       "prCreatedAt": "2026-12-20T04:56:29Z",
