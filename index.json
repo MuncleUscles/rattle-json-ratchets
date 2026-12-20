@@ -13,13 +13,15 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "Resume partially decoded keys and group decimal digits at 5,283 cycles/kB",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-54-707c818cd39d-642b07d96442"
+      ],
       "report": "reports/pr-55-0f8f6ca934f9-2334f2ac05db.json",
       "run": "https://github.com/MuncleUscles/rattle-json-ratchets/actions/runs/50566944243",
-      "updatedAt": "2026-12-20T02:35:35.515Z",
+      "updatedAt": "2026-12-20T02:35:38.580Z",
       "commentId": 7879044106,
       "githubAuthorId": 7331668,
       "prCreatedAt": "2026-12-20T02:27:39Z",
