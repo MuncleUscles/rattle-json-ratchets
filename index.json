@@ -13,19 +13,25 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "Share wide digit conversion and parse short numeric pairs at 4,849 cycles/kB",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "225",
+      "awardBudget": "225",
+      "initialPaid": "180",
+      "impactReserve": "45",
+      "reserveReturned": "45",
+      "reserveSettled": true,
       "impact": null,
       "dependencies": [
         "pr-55-0f8f6ca934f9-2334f2ac05db"
       ],
       "report": "reports/pr-57-807aaf129f60-38e955cc6042.json",
       "run": "https://github.com/MuncleUscles/rattle-json-ratchets/actions/runs/50568979646",
-      "updatedAt": "2026-12-20T03:22:41.627Z",
+      "updatedAt": "2026-12-20T03:22:45.118Z",
       "commentId": 7879530199,
       "githubAuthorId": 7331668,
       "prCreatedAt": "2026-12-20T03:07:50Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-20T03:22:45.118Z"
     },
     {
       "id": "pr-55-0f8f6ca934f9-2334f2ac05db",
