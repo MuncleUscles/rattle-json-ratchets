@@ -11,7 +11,7 @@
       "relationship": "Extended the verified nine-file DOM parser from PR #61. Retained its canonical DOM tape representation, variable-width decimal alignment, SIMD key/string scanners, and general RFC 8259 fallback paths."
     }
   ],
-  "research_direction": "Add formally verified fast paths for compact 4-field objects and 5-element mixed numeric arrays while compacting the escape table and guarding dispatch on the already-loaded lookahead byte.",
+  "research_direction": "Compact 256-entry escape table plus verified 4-field object and 5-number tuple fast paths for nine-file DOM parsing.",
   "provenance": {
     "mode": "extension",
     "sources": [
