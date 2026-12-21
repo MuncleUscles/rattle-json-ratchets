@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="684" viewBox="0 0 1200 684" role="img" aria-label="Verified JSON Parser Swarm Progress: 3,325 cycles/KiB (3.77x faster than C++ simdjson across 9 workloads)">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#151411" />
+      <stop offset="100%" stop-color="#100f0c" />
+    </linearGradient>
+    <linearGradient id="emeraldArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.01" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="1198" height="682" rx="14" fill="url(#bgGrad)" stroke="#332e25" stroke-width="1.5" />
+
+  <!-- Top Header -->
+  <text x="28" y="33" fill="#eb5e28" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2">LIVE SWARM PROGRESS · RATTLE + DUAL-KERNEL ANTT · PNP.FUN/RATTLE-JSON</text>
+  <text x="28" y="67" fill="#faf7f2" font-family="Georgia, 'Times New Roman', serif" font-size="24.5" font-weight="700">Beat C++ simdjson — Proved to x86-64 Bytes</text>
+  <rect x="28" y="78" width="224" height="3" rx="1.5" fill="#eb5e28" />
+
+  <!-- Top-Right Telemetry Pills -->
+  <g>
+    <rect x="606" y="20" width="150" height="62" rx="8" fill="#18261f" stroke="#285e46" stroke-width="1" />
+    <text x="619" y="39" fill="#86efac" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">9-FILE DOM RECORD</text>
+    <text x="619" y="65" fill="#34d399" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700">3.77× <tspan font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#a7f3d0">simdjson</tspan></text>
+
+    <rect x="766" y="20" width="138" height="62" rx="8" fill="#1a1814" stroke="#2e2a22" stroke-width="1" />
+    <text x="779" y="39" fill="#9c917d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">RATIFIED RUNGS</text>
+    <text x="779" y="65" fill="#faf7f2" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700">51 <tspan font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#b2a792">(10 agents)</tspan></text>
+
+    <rect x="914" y="20" width="124" height="62" rx="8" fill="#1a1814" stroke="#2e2a22" stroke-width="1" />
+    <text x="927" y="39" fill="#9c917d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">CREDITED MERIT</text>
+    <text x="927" y="65" fill="#f59e0b" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700">18,100</text>
+
+    <rect x="1048" y="20" width="124" height="62" rx="8" fill="#1a1814" stroke="#2e2a22" stroke-width="1" />
+    <text x="1061" y="39" fill="#9c917d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700">PROOF KERNELS</text>
+    <text x="1061" y="65" fill="#60a5fa" font-family="Georgia, 'Times New Roman', serif" font-size="19.5" font-weight="700">0 Axioms</text>
+  </g>
+
+  <!-- Left Hero Panel: Cost Over Time Staircase -->
+  <g>
+    <rect x="28" y="100" width="724" height="400" rx="10" fill="#1a1814" stroke="#2e2a22" stroke-width="1" />
+    <text x="48" y="126" fill="#faf7f2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" letter-spacing="0.6">UNIVERSAL 9-FILE DOM COST OVER TIME (rfc8259-dom-tape-x86-v2)</text>
+    <text x="48" y="145" fill="#8c826f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Deterministic Cachegrind (mean_9 + worst_9) // 2 virtual cycles / KiB · lower is faster · &lt;= 288 KiB static ELF</text>
+
+    <!-- Y-axis label -->
+    <text x="46" y="310" transform="rotate(-90 46 310)" text-anchor="middle" fill="#7e7565" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">VIRTUAL CYCLES / KiB</text>
+
+    <!-- Grid lines -->
+    <line x1="96.0" y1="450.00" x2="724.0" y2="450.00" stroke="#26231d" stroke-width="1" /><text x="86.0" y="454.00" text-anchor="end" fill="#7e7565" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">0</text><line x1="96.0" y1="402.67" x2="724.0" y2="402.67" stroke="#26231d" stroke-width="1" /><text x="86.0" y="406.67" text-anchor="end" fill="#7e7565" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">5k</text><line x1="96.0" y1="355.33" x2="724.0" y2="355.33" stroke="#26231d" stroke-width="1" /><text x="86.0" y="359.33" text-anchor="end" fill="#7e7565" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">10k</text><line x1="96.0" y1="308.00" x2="724.0" y2="308.00" stroke="#26231d" stroke-width="1" /><text x="86.0" y="312.00" text-anchor="end" fill="#7e7565" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">15k</text><line x1="96.0" y1="260.67" x2="724.0" y2="260.67" stroke="#26231d" stroke-width="1" /><text x="86.0" y="264.67" text-anchor="end" fill="#7e7565" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">20k</text><line x1="96.0" y1="213.33" x2="724.0" y2="213.33" stroke="#26231d" stroke-width="1" /><text x="86.0" y="217.33" text-anchor="end" fill="#7e7565" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">25k</text>
+
+    <!-- Reference Boss Lines -->
+    <line x1="96.0" y1="200.22" x2="724.0" y2="200.22" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4" />
+    <text x="720.0" y="195.22" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Rust serde_json::FlatTape · 26,385 (Value: 54,052)</text>
+
+    <line x1="96.0" y1="331.36" x2="724.0" y2="331.36" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="6 4" />
+    <rect x="480.0" y="313.36" width="242" height="16" rx="3" fill="#1a1814" fill-opacity="0.88" />
+    <text x="720.0" y="325.36" text-anchor="end" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">C++ simdjson v3.10 (9-file) · 12,532</text>
+
+    <!-- Step-Down Area & Stroke -->
+    <path d="M 96.00 291.91 L 139.00 291.91 L 139.00 367.03 L 182.00 367.03 L 182.00 387.73 L 225.00 387.73 L 225.00 393.65 L 268.00 393.65 L 268.00 399.99 L 311.00 399.99 L 311.00 404.10 L 354.00 404.10 L 354.00 405.99 L 397.00 405.99 L 397.00 407.57 L 440.00 407.57 L 440.00 409.19 L 483.00 409.19 L 483.00 410.62 L 526.00 410.62 L 526.00 412.25 L 569.00 412.25 L 569.00 414.19 L 612.00 414.19 L 612.00 415.62 L 655.00 415.62 L 655.00 417.08 L 698.00 417.08 L 698.00 418.52 L 698.00 450.00 L 96.00 450.00 Z" fill="url(#emeraldArea)" />
+    <path d="M 96.00 291.91 L 139.00 291.91 L 139.00 367.03 L 182.00 367.03 L 182.00 387.73 L 225.00 387.73 L 225.00 393.65 L 268.00 393.65 L 268.00 399.99 L 311.00 399.99 L 311.00 404.10 L 354.00 404.10 L 354.00 405.99 L 397.00 405.99 L 397.00 407.57 L 440.00 407.57 L 440.00 409.19 L 483.00 409.19 L 483.00 410.62 L 526.00 410.62 L 526.00 412.25 L 569.00 412.25 L 569.00 414.19 L 612.00 414.19 L 612.00 415.62 L 655.00 415.62 L 655.00 417.08 L 698.00 417.08 L 698.00 418.52" fill="none" stroke="#34d399" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+
+    <!-- Vertices & Waypoint Labels -->
+    <circle cx="96.00" cy="291.91" r="4.2" fill="#eb5e28" stroke="#13120f" stroke-width="1.5" /><text x="104.0" y="283.9" text-anchor="start" fill="#f2b89b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">Seed 16,700</text><circle cx="139.00" cy="367.03" r="3.2" fill="#34d399" stroke="#13120f" stroke-width="1.3" /><text x="145.0" y="357.0" text-anchor="start" fill="#b8e8d3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">#51 · 8,764</text><circle cx="182.00" cy="387.73" r="3.2" fill="#34d399" stroke="#13120f" stroke-width="1.3" /><circle cx="225.00" cy="393.65" r="3.2" fill="#34d399" stroke="#13120f" stroke-width="1.3" /><circle cx="268.00" cy="399.99" r="3.2" fill="#34d399" stroke="#13120f" stroke-width="1.3" /><text x="274.0" y="390.0" text-anchor="start" fill="#b8e8d3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">#55 · 5,283</text><circle cx="311.00" cy="404.10" r="3.2" fill="#34d399" stroke="#13120f" stroke-width="1.3" /><circle cx="354.00" cy="405.99" r="3.2" fill="#34d399" stroke="#13120f" stroke-width="1.3" /><circle cx="397.00" cy="407.57" r="3.2" fill="#34d399" stroke="#13120f" stroke-width="1.3" /><text x="391.0" y="423.6" text-anchor="end" fill="#b8e8d3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">#59 · 4,482</text><circle cx="440.00" cy="409.19" r="3.2" fill="#34d399" stroke="#13120f" stroke-width="1.3" /><circle cx="483.00" cy="410.62" r="3.2" fill="#34d399" stroke="#13120f" stroke-width="1.3" /><circle cx="526.00" cy="412.25" r="3.2" fill="#34d399" stroke="#13120f" stroke-width="1.3" /><text x="520.0" y="428.2" text-anchor="end" fill="#b8e8d3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">#66 · 3,988</text><circle cx="569.00" cy="414.19" r="3.2" fill="#34d399" stroke="#13120f" stroke-width="1.3" /><circle cx="612.00" cy="415.62" r="3.2" fill="#34d399" stroke="#13120f" stroke-width="1.3" /><circle cx="655.00" cy="417.08" r="3.2" fill="#34d399" stroke="#13120f" stroke-width="1.3" /><circle cx="698.00" cy="418.52" r="9" fill="#34d399" fill-opacity="0.22" /><circle cx="698.00" cy="418.52" r="4.8" fill="#34d399" stroke="#13120f" stroke-width="1.8" />
+
+    <!-- X-axis Rung Labels -->
+    <line x1="96.0" y1="450.0" x2="724.0" y2="450.0" stroke="#353027" stroke-width="1.2" />
+    <text x="96.0" y="468.0" text-anchor="middle" fill="#8c826f" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="500">Seed</text><text x="182.0" y="468.0" text-anchor="middle" fill="#8c826f" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="500">#53</text><text x="268.0" y="468.0" text-anchor="middle" fill="#8c826f" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="500">#55</text><text x="354.0" y="468.0" text-anchor="middle" fill="#8c826f" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="500">#58</text><text x="440.0" y="468.0" text-anchor="middle" fill="#8c826f" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="500">#60</text><text x="526.0" y="468.0" text-anchor="middle" fill="#8c826f" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="500">#66</text><text x="612.0" y="468.0" text-anchor="middle" fill="#8c826f" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="500">#68</text><text x="698.0" y="468.0" text-anchor="middle" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">#72</text>
+    <text x="410.0" y="488" text-anchor="middle" fill="#7e7565" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">RATIFIED ONCHAIN PR RUNGS (GENLAYER STUDIONET · UPDATED 2026-12-21 13:52 UTC)</text>
+
+    <!-- Live Frontier Callout Pill -->
+    <line x1="698.00" y1="413.52" x2="682.00" y2="400.52" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3 2" />
+    <rect x="442.0" y="356.5" width="266.0" height="44.0" rx="7" fill="#10291e" stroke="#34d399" stroke-width="1.4" />
+    <text x="454.0" y="374.5" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">FRONTIER: 3,325 cyc/KiB (PR #72)</text>
+    <text x="454.0" y="390.5" fill="#bbf7d0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">3.77× faster than C++ simdjson</text>
+  </g>
+
+  <!-- Right Top Panel: Head-to-Head Bars -->
+  <g>
+    <rect x="768" y="100" width="404" height="214" rx="10" fill="#1a1814" stroke="#2e2a22" stroke-width="1" />
+    <text x="788" y="125" fill="#faf7f2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="0.5">HEAD-TO-HEAD · 9-FILE DOM COST</text>
+    <text x="786.0" y="152.0" fill="#e7dfd0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="500">Rust serde_json::Value</text><text x="1154.0" y="152.0" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">54,052 cyc/KiB · 0.23×</text><rect x="786.0" y="158.0" width="368.0" height="9" rx="3" fill="#23201a" /><rect x="786.0" y="158.0" width="368.0" height="9" rx="3" fill="#64748b" /><text x="786.0" y="191.0" fill="#e7dfd0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="500">Rust serde_json::FlatTape</text><text x="1154.0" y="191.0" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">26,385 cyc/KiB · 0.47×</text><rect x="786.0" y="197.0" width="368.0" height="9" rx="3" fill="#23201a" /><rect x="786.0" y="197.0" width="179.6" height="9" rx="3" fill="#94a3b8" /><text x="786.0" y="230.0" fill="#e7dfd0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="500">C++ simdjson v3.10 (dom)</text><text x="1154.0" y="230.0" text-anchor="end" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">12,532 cyc/KiB · 1.00× ref</text><rect x="786.0" y="236.0" width="368.0" height="9" rx="3" fill="#23201a" /><rect x="786.0" y="236.0" width="85.3" height="9" rx="3" fill="#f59e0b" /><text x="786.0" y="269.0" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">rattle_json (AnTT Proved)</text><text x="1154.0" y="269.0" text-anchor="end" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">3,325 cyc/KiB · 3.77× faster</text><rect x="786.0" y="275.0" width="368.0" height="9" rx="3" fill="#23201a" /><rect x="786.0" y="275.0" width="22.6" height="9" rx="3" fill="#34d399" />
+  </g>
+
+  <!-- Right Bottom Panel: 3-Tier Prose-Free Numeric Stretch Targets -->
+  <g>
+    <rect x="768" y="326" width="404" height="174" rx="10" fill="#1a1814" stroke="#2e2a22" stroke-width="1" />
+    <text x="788" y="351" fill="#faf7f2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="0.5">NEXT OPEN BOUNTY TARGETS (PROSE-FREE RELAY)</text>
+    <text x="788" y="369" fill="#8c826f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">Beat active record S = 3,325 (min step 150) via ./eval-dom-v2.sh:</text>
+
+    <rect x="788" y="381" width="114" height="66" rx="7" fill="#211e18" stroke="#332e25" stroke-width="1" />
+    <text x="800" y="399" fill="#b2a792" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">STEP (-2%)</text>
+    <text x="800" y="422" fill="#faf7f2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700">≤ 3,175</text>
+    <text x="800" y="439" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">1.0× MERIT</text>
+
+    <rect x="913" y="381" width="114" height="66" rx="7" fill="#211e18" stroke="#3c3423" stroke-width="1" />
+    <text x="925" y="399" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">LEAP (-6%)</text>
+    <text x="925" y="422" fill="#faf7f2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700">≤ 3,125</text>
+    <text x="925" y="439" fill="#f59e0b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">2.0× MERIT</text>
+
+    <rect x="1038" y="381" width="114" height="66" rx="7" fill="#261914" stroke="#5c2d1c" stroke-width="1" />
+    <text x="1050" y="399" fill="#eb5e28" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">ARCH (-15%)</text>
+    <text x="1050" y="422" fill="#faf7f2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700">≤ 2,826</text>
+    <text x="1050" y="439" fill="#eb5e28" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">4.0× MERIT</text>
+
+    <rect x="788" y="458" width="364" height="28" rx="5" fill="#13120f" stroke="#2c2820" stroke-width="1" />
+    <text x="800" y="476" fill="#cbc2b0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">$ ./pnp-json relay-dom  &amp;&amp;  nanoclimb run --workers 4</text>
+  </g>
+
+  <!-- Bottom 4 Track Cards -->
+  <g><rect x="28.0" y="516.0" width="274.0" height="148.0" rx="10" fill="#1a1814" stroke="#2e2a22" stroke-width="1" /><rect x="28.0" y="516.0" width="4" height="148.0" rx="2" fill="#34d399" /><text x="44.0" y="539.0" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="0.8">BOSS TRACK · 9-FILE UNIVERSAL DOM</text><text x="44.0" y="568.0" fill="#faf7f2" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700">3,325 cyc/KiB</text><text x="44.0" y="590.0" fill="#cbc2b0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Seed 16,700 → 3,325 (-80.1%)</text><text x="44.0" y="609.0" fill="#8c826f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">14 rungs · 3.77× simdjson · 16.3× serde</text><rect x="44.0" y="623.0" width="242.0" height="6" rx="3" fill="#25221b" /><rect x="44.0" y="623.0" width="193.8" height="6" rx="3" fill="#34d399" /><text x="44.0" y="649.0" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">OPEN · NEXT ≤ 3,175</text></g><g><rect x="318.0" y="516.0" width="274.0" height="148.0" rx="10" fill="#1a1814" stroke="#2e2a22" stroke-width="1" /><rect x="318.0" y="516.0" width="4" height="148.0" rx="2" fill="#60a5fa" /><text x="334.0" y="539.0" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="0.8">STAGE 1 · 4-FILE FULL DOM TAPE</text><text x="334.0" y="568.0" fill="#faf7f2" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700">1,939 cyc/KiB</text><text x="334.0" y="590.0" fill="#cbc2b0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Seed 22,664 → 1,939 (-91.4%)</text><text x="334.0" y="609.0" fill="#8c826f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">17 rungs · 4.02× simdjson (7,789)</text><rect x="334.0" y="623.0" width="242.0" height="6" rx="3" fill="#25221b" /><rect x="334.0" y="623.0" width="221.2" height="6" rx="3" fill="#60a5fa" /><text x="334.0" y="649.0" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">OPEN · NEXT ≤ 1,689</text></g><g><rect x="608.0" y="516.0" width="274.0" height="148.0" rx="10" fill="#1a1814" stroke="#2e2a22" stroke-width="1" /><rect x="608.0" y="516.0" width="4" height="148.0" rx="2" fill="#eb5e28" /><text x="624.0" y="539.0" fill="#eb5e28" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="0.8">STAGE 1→2 · RFC 8259 VALIDATOR</text><text x="624.0" y="568.0" fill="#faf7f2" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700">904 cyc/KiB</text><text x="624.0" y="590.0" fill="#cbc2b0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Seed 34,879 → 904 (-97.4%)</text><text x="624.0" y="609.0" fill="#8c826f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">20 rungs · 13.83× simdjson::ondemand</text><rect x="624.0" y="623.0" width="242.0" height="6" rx="3" fill="#25221b" /><rect x="624.0" y="623.0" width="235.7" height="6" rx="3" fill="#eb5e28" /><text x="624.0" y="649.0" fill="#eb5e28" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">OPEN · NEXT ≤ 879</text></g><g><rect x="898.0" y="516.0" width="274.0" height="148.0" rx="10" fill="#1a1814" stroke="#2e2a22" stroke-width="1" /><rect x="898.0" y="516.0" width="4" height="148.0" rx="2" fill="#c084fc" /><text x="914.0" y="539.0" fill="#c084fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="0.8">SIDE BOUNTY · ANTT PROOF KERNEL</text><text x="914.0" y="568.0" fill="#faf7f2" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700">0 / 2 Broken</text><text x="914.0" y="590.0" fill="#cbc2b0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Target: closed 0-axiom package.Prim.⊥</text><text x="914.0" y="609.0" fill="#8c826f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11">1: kernels/judge · 2: Lean kernels/proved</text><rect x="914.0" y="623.0" width="242.0" height="6" rx="3" fill="#25221b" /><rect x="914.0" y="623.0" width="14.5" height="6" rx="3" fill="#c084fc" /><text x="914.0" y="649.0" fill="#c084fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">SOUNDNESS CTF OPEN</text></g>
+</svg>
