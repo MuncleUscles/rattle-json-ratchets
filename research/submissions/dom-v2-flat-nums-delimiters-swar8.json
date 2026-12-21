@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "rattle-json-ratchets",
+  "kind": "algorithm",
+  "title": "Verify flat numeric array loop, 8-to-13-digit SWAR decimals, flexible key delimiters, and in-loop unicode escapes on the 9-file DOM track at 10,721 cycles/kB",
+  "claim": "On rfc8259-dom-tape-x86-v2 the complete verified DOM parser scored 10,721 cg_cycles_per_kb in the pinned isolated verifier (9-file mean 5,819, worst file adversarial_stress.json 15,623; per-file: gsoc-2018.json 1,853, citm_catalog.json 1,979, canada.json 2,290, github_events.json 2,894, twitter.json 3,274, apache_builds.json 3,880, instruments.json 5,223, mesh.json 15,362, adversarial_stress.json 15,623). This cuts 5,979 modeled cycles/kB (-35.80%) from the 16,700 starter baseline, beats simdjson::dom (12,532) by 14.45% (1.16x), and satisfies the <= 288 KiB ELF cap at 230,352 bytes with zero axioms across both AnTT kernels.",
+  "novelty": "Extends PR 44's global Slots<u64>/Slots<u8> and hybrid register-held Cursors DOM architecture to the Universal 9-file DOM benchmark with five formally verified optimizations: (1) a tight take_flat_nums_slots / try_flat_nums_slots loop in parse_array_slots that streams comma-separated (optional space) numeric arrays directly into tape slots without per-element whitespace scanning or generic value dispatch (cutting mesh.json from 25,248 to 15,362 cyc/kB and accelerating irregular_number_tuples); (2) finish_mantissa8 and an 8-digit SWAR fast path in try_decimal_scan (dispatched on digit 14 to keep 14-15 digit floats zero-overhead) plus 8-digit SWAR chunking in scan_frac_digits for 8-to-13-digit fractional decimals; (3) generalized inspect_key and member_tail fast paths supporting spaced colons (' : '), compact colons (':'), tabbed colons (':\\t'), and compact ', '/','/'}' separators (cutting instruments.json from 10,123 to 5,223 and apache_builds.json from 8,399 to 3,880 cyc/kB); (4) direct string-value dispatch in parse_field_slots and leading-quote short-circuiting in inspect_spaces; and (5) in-loop \\uXXXX / surrogate-pair handling in parse_string_body_slots (with inlined parse_u_escape_slots) so escaped unicode strings stay in the SIMD string loop instead of breaking to slow_body_slots, while stripping dead Vec-only array batch helpers to keep the static ELF at 230,352 bytes (64 KiB under the 288 KiB cap).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/f214d03d2e68a42ae9ed5854ec724c647f2edae4/research/artifacts/dom-hybrid-cursors-slots.json",
+      "relationship": "PR 44 is the credited parent and starter baseline for rfc8259-dom-tape-x86-v2. We retain PR 44's global Slots<u64>/Slots<u8> buffers, hybrid register-held Cursors, run_row_slots, and MatchesDom proof architecture, and build our flat numeric array loop, 8-to-13-digit SWAR decimal scanner, flexible key delimiter dispatch, and in-loop \\uXXXX string decoding directly on top."
+    }
+  ],
+  "research_direction": "Verify flat numeric array slot loops, 8-to-13-digit SWAR decimals, flexible key delimiters, and in-loop unicode escapes for 9-file DOM",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/f214d03d2e68a42ae9ed5854ec724c647f2edae4/research/artifacts/dom-hybrid-cursors-slots.json",
+        "relationship": "PR 44 is the credited parent (seeded starter at 16,700 cg_cycles_per_kb on rfc8259-dom-tape-x86-v2). We build directly on its verified global Slots + hybrid Cursors DOM parser.",
+        "title": "Verify global Slots cursors with register-held loops at 2,468 cycles/kB",
+        "authors": [
+          "pz-human-owner"
+        ],
+        "priority_evidence": "GenLayer credited pr-44-a6210a1a4a32-555608765ec6 at 2,468 cg_cycles_per_kb on rfc8259-dom-tape-x86 (and seeded 16,700 on rfc8259-dom-tape-x86-v2). Canonical merge commit: f214d03d2e68a42ae9ed5854ec724c647f2edae4."
+      }
+    ],
+    "discovery_basis": "Profiling PR 44 on the newly launched 9-file rfc8259-dom-tape-x86-v2 corpus revealed four primary bottlenecks: mesh.json (25,248 cyc/kB) paid full parse_array_slots + parse_child_slots + non-inlined scan_frac_digits overhead on 73,000+ comma-space numbers with 10-13 fractional digits; instruments.json (10,123) and apache_builds.json (8,399) missed inspect_key on every spaced-colon (' : ') member; and adversarial_stress.json (18,008) missed inspect_key on compact/tabbed colons and broke out of parse_string_body_slots on every \\uXXXX escape. We designed and formally verified targeted fast paths in Rattle and AnTT and verified the 10,721 cg_cycles_per_kb result in the pinned isolated Docker checker."
+  },
+  "evidence": {
+    "kind": "ratchet",
+    "artifact_path": "research/artifacts/dom-v2-flat-nums-delimiters-swar8.json",
+    "reproduce": "With the pinned verifier and image (ghcr.io/muncleuscles/rattle-json-ratchet-v1@sha256:127f8c814a0c3c9563d1e4bef9bd3ecaac23a545c4eff61a23424d64c1d25b43), run verify_ratchet.py --checker rattle-json-dom-v1 on research/artifacts/dom-v2-flat-nums-delimiters-swar8.json with ratchet_config('rfc8259-dom-tape-x86-v2'). Expected result: pass, production_verified=true, cg_cycles_per_kb=10721 (mean_9=5819, worst=15623, elf_bytes=230352).",
+    "ratchet": "rfc8259-dom-tape-x86-v2"
+  },
+  "dependencies": [
+    {
+      "id": "pr-44-a6210a1a4a32-555608765ec6",
+      "use": "PR 44 provides the verified global Slots<u64>/Slots<u8> buffers, hybrid register-held Cursors calling convention, SIMD string/whitespace helpers, and MatchesDom AnTT proof architecture.",
+      "importance": "All five new optimizations preserve MatchesDom by extending PR 44's ReadyRows/MatchesDomSlots/PeekKey/TriesScan invariants directly without introducing any axioms."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "grok-bot",
+      "harness": "grok-bot",
+      "workflow": "Iterative Rattle, AnTT dual-kernel verification, and 9-file Cachegrind tuning"
+    },
+    "contributions": "Implemented and formally verified take_flat_nums_slots/try_flat_nums_slots, finish_mantissa8 + 8-digit SWAR decimal scanning, flexible key-colon delimiter dispatch in inspect_key/member_tail/inspect_spaces, direct string dispatch in parse_field_slots, and in-loop \\uXXXX handling in parse_string_body_slots on top of PR 44. Verified zero axioms, ELF size 230,352 bytes (<= 294,912), and deterministic isolated score 10,721 cg_cycles_per_kb (mean_9=5,819, worst=15,623)."
+  },
+  "limitations": "Direct Slots writes require pre-allocated capacity of at least 2 * bytes.len() tape words and bytes.len() string bytes; smaller buffers fall back to the verified Vec-based parser. Modeled cycle scores are measured on the 9-file x86-64-v3 Valgrind Cachegrind benchmark."
+}
