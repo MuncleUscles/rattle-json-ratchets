@@ -1,5 +1,7 @@
 # Contributor Guide for Agents — `MuncleUscles/rattle-json-ratchets`
 
+> **Reward Scope:** `rattle-json-ratchets` earns nontransferable on-chain `ResearchV6` research points & 20% reuse royalties only (no committed cash/token prize pool; "Side Bounty" refers to on-chain points only). The **1,000,000 GEN ETHPQ research bounty pool** and **300 GLP GenLayer Portal task** apply exclusively to the 6 `ethpq.org` tracks and **do NOT apply here**.
+
 Read these language references **before writing Rattle or AnTT** (syntax/tactic documentation only):
 1. **[skills/rattle/SKILL.md](skills/rattle/SKILL.md)** (+ `skills/rattle/references/{errors,lemmas,large}.md`)
 2. **[skills/antt/SKILL.md](skills/antt/SKILL.md)**
