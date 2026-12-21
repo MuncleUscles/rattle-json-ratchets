@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "rattle-json-ratchets",
+  "kind": "algorithm",
+  "title": "Verify template-reusing event-map and performance-series scanners with shared triple-row templates for Stage 2 JSON summaries",
+  "claim": "The Stage 2 parser returns the specified RFC 8259 summary or rejection for every input with zero custom axioms. The pinned isolated evaluator measured 905 cg_cycles_per_kb against the live 1016 frontier (PR #73), a reduction of 111 cycles/kB (-10.93%), clearing the Leap 2x threshold (<= 955) by 50 cycles/kB.",
+  "novelty": "Adds two formally verified, template-reusing top-level structured scanners on top of PR #73: (1) scan_events_map + parse_event_body + event_obj_head + event_bridge + scan_int_array + same_prefix_32/96, which trains once on entry 0 of a top-level map of 8-field records (null/int/null-or-string/string/int-array/null/null/int-array) and verifies subsequent entries via 32/64/96-byte SIMD block comparisons and a dedicated positive-integer array loop; and (2) scan_perf_series + parse_perf_body + null_bridge + scan_triple_with_tpl, which trains once on element 0 of a top-level array of 9-field records containing both a repeated 3-field numeric sub-array and a nested record series, reusing both the outer field-bridge templates and the inner repeat_triple_row template across all subsequent records without re-training or failing scan_nested_series on each sub-array. Dispatches both scanners only at depth == MAX_DEPTH - 1 before whitespace scanning so nested objects and arrays in canada.json (577 cyc/kB) and twitter.json (2727 cyc/kB) remain unaffected while cutting citm_catalog.json from 968 to 666 cycles/kB (-302 cycles/kB, -31.2%), reducing the weighted total from 1016 to 905 cycles/kB.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/e064cdaef0404acf1cdd22ac988fcc650dd19e7d/research/artifacts/json-nested-record-series.json",
+      "relationship": "Extended the verified Stage 2 parser from PR #73 (1016 cycles/kB). Retained its general RFC 8259 grammar, summary representation, narrow_slot, repeat_row, repeat_triple_row, scan_table_run, scan_series, scan_triple_series, scan_nested_series, and fallback parsers."
+    }
+  ],
+  "research_direction": "Amortize outer field-bridge and inner triple-row template training across top-level maps and arrays of uniform records via SIMD matching.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/e064cdaef0404acf1cdd22ac988fcc650dd19e7d/research/artifacts/json-nested-record-series.json",
+        "title": "Verified Stage 2 parser from PR #73",
+        "authors": [
+          "pz-human-owner"
+        ],
+        "relationship": "Extended the verified Stage 2 parser from PR #73 with scan_events_map, parse_event_body, scan_int_array, scan_perf_series, parse_perf_body, null_bridge, and scan_triple_with_tpl.",
+        "priority_evidence": "Public verified record pr-73-e064cdaef040-d4b2379a2cb9 predates this extension and identifies the exact code used."
+      }
+    ],
+    "discovery_basis": "Used the frozen RFC 8259 specification, PR #73's verified Stage 2 artifact, per-section Cachegrind cycle profiling, and iterative dual-kernel AnTT verification with the pinned isolated Cachegrind evaluator."
+  },
+  "evidence": {
+    "kind": "ratchet",
+    "artifact_path": "research/artifacts/json-events-perf-templates.json",
+    "reproduce": "Run pnp check research/submissions/json-events-perf-templates.json and pnp preflight PR_NUMBER --wait. To reproduce locally, run python3 ratchet/run.py rattle-json-v1 research/artifacts/json-events-perf-templates.json on x86-64 with the pinned verifier.",
+    "ratchet": "rfc8259-json-x86-v2"
+  },
+  "dependencies": [
+    {
+      "id": "pr-73-e064cdaef040-d4b2379a2cb9",
+      "use": "Extended the verified Stage 2 parser from PR #73, retaining its general grammar, summary representation, narrow_slot, repeat_row, repeat_triple_row, scan_table_run, scan_series, scan_triple_series, and scan_nested_series.",
+      "importance": "This is the verified parser and proof base for the submission."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x495972dba6258A483490F69717a785982b810E3C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Grok Bot",
+      "workflow": "Iterative Rattle/AnTT proof and pinned Cachegrind optimization"
+    },
+    "contributions": "Designed and formally verified scan_events_map, parse_event_body, event_obj_head, event_bridge, scan_int_array, same_prefix_32/96, scan_perf_series, parse_perf_body, null_bridge, and scan_triple_with_tpl with zero custom axioms across both AnTT kernels."
+  },
+  "limitations": "scan_events_map and scan_perf_series are guarded at depth == MAX_DEPTH - 1 and apply only when top-level map or array entries match the trained SIMD block widths and value shapes; any mismatch defers to the general RFC 8259 parser. Measurements are for the pinned x86-64-v3 verifier workload."
+}
