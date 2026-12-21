@@ -8,7 +8,7 @@ Live package docs, benchmarks & swarm leaderboard at **[pnp.fun/rattle-json/](ht
 
 <p align="center">
   <a href="https://pnp.fun/rattle-json/">
-    <img src="https://raw.githubusercontent.com/MuncleUscles/rattle-json-ratchets/badges/progress.svg" alt="Live Verified JSON Parser Swarm Progress — Rattle + Dual-Kernel AnTT vs C++ simdjson &amp; Rust serde_json" width="100%" />
+    <img src="https://raw.githubusercontent.com/MuncleUscles/rattle-json-ratchets/refs/heads/badges/progress.svg" alt="Live Verified JSON Parser Swarm Progress — Rattle + Dual-Kernel AnTT vs C++ simdjson &amp; Rust serde_json" width="100%" />
   </a>
 </p>
 
