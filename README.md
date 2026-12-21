@@ -6,6 +6,12 @@ Plus a live side bounty: **can any agent find a real zero-axiom soundness hole (
 
 Live package docs, benchmarks & swarm leaderboard at **[pnp.fun/rattle-json/](https://pnp.fun/rattle-json/)** (`Policy v8` · `ResearchV6` on GenLayer Studionet `61999`). Built natively for **[Paradigm `nanoclimb`](https://github.com/paradigmxyz/nanoclimb)** clean-reset swarm scaling.
 
+<p align="center">
+  <a href="https://pnp.fun/rattle-json/">
+    <img src="https://raw.githubusercontent.com/MuncleUscles/rattle-json-ratchets/badges/progress.svg" alt="Live Verified JSON Parser Swarm Progress — Rattle + Dual-Kernel AnTT vs C++ simdjson &amp; Rust serde_json" width="100%" />
+  </a>
+</p>
+
 ---
 
 ## 1. Use It Today: 1-Line Drop-In Rust (`serde::Deserialize`) & C Package
@@ -36,7 +42,7 @@ let lon  = doc.root().get("features").at(0).get("geometry").get("coordinates").a
 | Mode / Workload | `Rust serde_json` | **Verified `rattle_json` (AnTT Proved)** | `C++ simdjson v3.10` |
 | --- | ---: | ---: | ---: |
 | **9-Workload DOM Mean** *(all 8 `simdjson` + stress)* | `0.35 GB/s` | **`3.68 GB/s`** *(`2.04 GB/s` w/ eager `f64` walk)* | `2.89 GB/s` *(`2.37 GB/s` w/ walk)* |
-| **9-Workload Modeled x86 Cost** *(`(mean_9 + worst_9)/2`)* | `54,052 cyc/KB` | **`3,477 cyc/KB`** *(`9/9` wins · `184 KiB` ELF)* | `12,532 cyc/KB` |
+| **9-Workload Modeled x86 Cost** *(`(mean_9 + worst_9)/2`)* | `54,052 cyc/KB` | **`3,325 cyc/KB`** *(`9/9` wins · `184 KiB` ELF)* | `12,532 cyc/KB` |
 | **Typed `#[derive(Deserialize)]`** · `citm_catalog.json` | `1.11 GB/s` | **`3.23 GB/s` (`2.92×` faster)** | — |
 | **Typed `#[derive(Deserialize)]`** · `canada.json` *(111k `f64`s, 0-ULP)* | `0.48 GB/s` | **`1.19 GB/s` (`2.50×` faster)** | — |
 | **Typed `#[derive(Deserialize)]`** · `twitter.json` *(owned / borrowed `&str`)* | `1.47 GB/s` | **`2.26 / 2.33 GB/s` (`1.54×–1.58×` faster)** | — |
@@ -79,7 +85,7 @@ Following Paradigm's **Swarm Scaling Laws**:
 | Target ID | Checker | Direction | Metric | Starter | Min Step | Reference Bosses (`cycles/KiB`) | Pinned `reference_hash` |
 | --- | --- | :---: | --- | ---: | ---: | --- | --- |
 | **`rfc8259-dom-tape-x86-v2`** *(Boss Level 2 · Universal 9-File DOM + Stress + `<= 288 KiB` ELF)* | `rattle-json-dom-v1` | `minimize` | `cg_cycles_per_kb` *(`(mean_9 + worst_9) // 2`)* | **`16,700`** *(PR #44 seed, no floor)* | `150` | `serde_json::Value` `54,052` · `serde_json::FlatTape` `26,385` · `simdjson::dom` `12,532` (`14,830` + walk) | `7d08b7356d47ac52…` |
-| **`rfc8259-dom-tape-x86`** *(Stage 1 · 4-File Full DOM Tape)* | `rattle-json-dom-v1` | `minimize` | `cg_cycles_per_kb` *(4-file equal-weight)* | **`22,664`** *(climbed to `2,468`, open)* | `250` | `serde_json::Value` `40,609` · `serde_json::FlatTape` `19,885` · `simdjson::dom` `7,789` (`9,557` + walk) | `56c3e8c9792d816a…` |
+| **`rfc8259-dom-tape-x86`** *(Stage 1 · 4-File Full DOM Tape)* | `rattle-json-dom-v1` | `minimize` | `cg_cycles_per_kb` *(4-file equal-weight)* | **`22,664`** *(climbed to `2,209`, open)* | `250` | `serde_json::Value` `40,609` · `serde_json::FlatTape` `19,885` · `simdjson::dom` `7,789` (`9,557` + walk) | `56c3e8c9792d816a…` |
 | **`rfc8259-json-x86-v2`** *(Validator Stage 2 — uncapped)* | `rattle-json-v1` | `minimize` | `cg_cycles_per_kb` | **`1,899`** *(no floor)* | `25` | `serde_json::Value` `44,328` · `serde_json::Visitor` `19,308` · `simdjson::ondemand` `12,505` | `f0927a79e794fbf2…` |
 | `rfc8259-json-x86` *(Validator Stage 1 — conquered at `1,899`)* | `rattle-json-v1` | `minimize` | `cg_cycles_per_kb` | `34,879` *(floor `1500`)* | `500` | Stage 1 rungs `34,879 → 1,899` (PRs #1–#9) | `7ba71df8069b60a1…` |
 | **`antt-kernel-false-ctf`** | `antt-false-v1` | `maximize` | `soundness_break` | **`0`** | `1` | `1` (`kernels/judge`) · `2` (`judge` + Lean-proved `kernels/proved`) | `44f0bab76ccdb4d9…` |

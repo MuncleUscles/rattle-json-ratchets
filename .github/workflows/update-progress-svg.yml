@@ -1,0 +1,83 @@
+name: Update README progress diagram
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Open research adjudication
+    types:
+      - completed
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/generate_progress_svg.py'
+      - '.github/workflows/update-progress-svg.yml'
+      - '.open-math/open-policy.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-progress-svg
+  cancel-in-progress: true
+
+jobs:
+  publish-svg:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout main generator
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Fetch latest evidence and badges state
+        id: check
+        run: |
+          git fetch --depth=1 origin evidence:refs/remotes/origin/evidence
+          git fetch --depth=1 origin badges:refs/remotes/origin/badges || true
+          EVIDENCE_SHA="$(git rev-parse origin/evidence)"
+          GEN_SHA="$(git hash-object scripts/generate_progress_svg.py)"
+          POL_SHA="$(git hash-object .open-math/open-policy.json)"
+          STAMP="evidence=${EVIDENCE_SHA} generator=${GEN_SHA} policy=${POL_SHA}"
+          echo "stamp=${STAMP}" >> "$GITHUB_OUTPUT"
+          if [[ "${{ github.event_name }}" == "schedule" || "${{ github.event_name }}" == "workflow_run" ]]; then
+            PREV_STAMP="$(git show origin/badges:stamp.txt 2>/dev/null || true)"
+            if [[ "$PREV_STAMP" == "$STAMP" ]]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "badges/progress.svg already matches ${STAMP}; skipping."
+              exit 0
+            fi
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Generate and validate progress.svg
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          mkdir -p "${RUNNER_TEMP}/badges-out"
+          python3 scripts/generate_progress_svg.py \
+            --evidence-ref origin/evidence \
+            --out "${RUNNER_TEMP}/badges-out/progress.svg"
+          python3 - "${RUNNER_TEMP}/badges-out/progress.svg" <<'PY'
+          import sys, xml.etree.ElementTree as ET
+          ET.parse(sys.argv[1])
+          print("Validated XML:", sys.argv[1])
+          PY
+          printf '%s\n' "${{ steps.check.outputs.stamp }}" > "${RUNNER_TEMP}/badges-out/stamp.txt"
+
+      - name: Publish rolling orphan badges branch
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          REMOTE_URL="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          cd "${RUNNER_TEMP}/badges-out"
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add progress.svg stamp.txt
+          git commit -q -m "chore(badges): update live swarm progress diagram (${{ steps.check.outputs.stamp }})"
+          git push -q --force "$REMOTE_URL" HEAD:refs/heads/badges
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
