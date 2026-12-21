@@ -1,0 +1,133 @@
+{
+  "schema_version": 3,
+  "problem": "rattle-json-ratchets",
+  "kind": "algorithm",
+  "title": "Validate short keys and batch numbers and escapes in the DOM parser",
+  "claim": "The pinned isolated checker measured 4006 cg_cycles_per_kb against the credited 4160 in PR 61. The nine-file mean is 2863. The maximum is 5150 on adversarial_stress. The output tape and decoded strings satisfy the frozen DOM specification.",
+  "novelty": "The first bytes of an object tell the parser which key layout to try first. For short keys, a two-byte mask checks the opening quote and a plain ASCII prefix together. If the key continues, parsing can resume from that prefix. The parser still checks each key, colon, value and closing delimiter. For mixed layouts the fast path accepts a single space or tab after the colon. The general parser handles other whitespace. The number reader can validate a number in scientific notation and a following negative decimal together, then write four tape words. Nested numeric arrays skip that probe and use a decimal layout check. A separate loop handles compact two-number rows. The proofs account for the exact number of grammar steps and the unread input after each run. Array heads and later integer runs share a classifier. If it misses, the general number parser handles the input. In decimal arrays the scanner returns the matched width. The caller uses that width and the sign to assemble the tape header. The string decoder handles adjacent simple escapes and continues through up to three more runs of plain bytes and escapes. It can then decode a Unicode escape in the range U+0000 through U+00FF and a second one below the surrogate range. A validated UTF-8 run and the ASCII bytes after it can share one bounded copy. The proof tracks code points separately from output bytes.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/85c47d8e52699970148b00a3391a143d7d087f0e/research/artifacts/dom-numeric-heads-and-key-handoff.json",
+      "relationship": "I used the credited implementation as the direct base, including its shared array integer parsing, slot operations and updated key handling."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/4b100322066a187fe6ea07dcd909ede1b2fe15f8/research/artifacts/dom-shared-slots-and-decimal-masks.json",
+      "relationship": "I integrated my adjacent numeric pair decoder and compact row parser with this credited version, retaining the shared slot operations and decimal masks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/0f4c7f0f5a8bbdfd4ae3ee88c7e54c75545f34bd/research/artifacts/dom-vector-bounds-and-number-words.json",
+      "relationship": "I used the credited implementation as the preceding base, retaining its vector bounds checks, number headers, tape slots and general grammar."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/988ddbba5b0dfff6930a47e65c2a28bb02e0331b/research/artifacts/dom-nested-number-runs.json",
+      "relationship": "I adapted the nested number runs and their proofs to dispatch on the row context."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/807aaf129f601b8f5bb586c429054c93ebf7f5d1/research/artifacts/dom-shared-digit-blocks-and-short-rows.json",
+      "relationship": "I used the verified digit reduction and row decoder as the earlier integration base for the changes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/a6210a1a4a3230e579616f365038b6f99099318e/research/artifacts/dom-hybrid-cursors-slots.json",
+      "relationship": "I extended the verified parser from PR 44 (dom-hybrid-cursors-slots), using its cursor representation, digit reducers, recursive grammar, object batches, Unicode decoder and proofs as the starting point for the universal track."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/5811260e19aedd77eddacde0b8b5374d5a659f13/research/artifacts/dom-paired-decimal-slots.json",
+      "relationship": "The paired decimal path in the relay derives from PR 41. I used the digit group layout and proof obligations in that implementation when developing the revised parallel reduction."
+    }
+  ],
+  "research_direction": "Reduce repeated work in object keys, numeric arrays and escaped strings while preserving the DOM tape, decoded bytes and unread input.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/85c47d8e52699970148b00a3391a143d7d087f0e/research/artifacts/dom-numeric-heads-and-key-handoff.json",
+        "title": "Verified nine-file DOM parser from PR 61",
+        "authors": [
+          "evgk"
+        ],
+        "relationship": "I used the credited implementation as the direct base, including its shared array integer parsing, slot operations and updated key handling.",
+        "priority_evidence": "Record pr-61-85c47d8e5269-f5f28dbf63f2 was verified, merged and credited before this extension. The link identifies the exact base."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/4b100322066a187fe6ea07dcd909ede1b2fe15f8/research/artifacts/dom-shared-slots-and-decimal-masks.json",
+        "title": "Verified nine-file DOM parser from PR 60",
+        "authors": [
+          "evgk"
+        ],
+        "relationship": "I integrated my adjacent numeric pair decoder and compact row parser with this credited version, retaining the shared slot operations and decimal masks.",
+        "priority_evidence": "Record pr-60-4b100322066a-caab6178156d was verified, merged and credited before this extension. The link identifies the exact base."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/a6210a1a4a3230e579616f365038b6f99099318e/research/artifacts/dom-hybrid-cursors-slots.json",
+        "title": "Verified DOM parser from PR 44",
+        "authors": [
+          "pz-human-owner"
+        ],
+        "relationship": "I extended the verified parser from PR 44 (dom-hybrid-cursors-slots), using its cursor representation, digit reducers, recursive grammar, object batches, Unicode decoder and proofs as the starting point for the universal track.",
+        "priority_evidence": "Public verified record pr-44-a6210a1a4a32-555608765ec6 predates this extension. The linked artifact identifies the exact code used."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/5811260e19aedd77eddacde0b8b5374d5a659f13/research/artifacts/dom-paired-decimal-slots.json",
+        "authors": [
+          "evgk"
+        ],
+        "title": "Verified paired decimal parser from PR 41",
+        "relationship": "The paired decimal path in the relay derives from PR 41. I used the digit group layout and proof obligations in that implementation when developing the revised parallel reduction.",
+        "priority_evidence": "Credited record pr-41-5811260e19ae-f8ab3b804018 contains the paired decimal path and predates these changes."
+      }
+    ],
+    "discovery_basis": "I used the frozen specification, verified relay code and numeric measurements. I combined the row work from this PR with the verified code from PRs 57, 58, 59, 60 and 61 and remeasured the credited record before comparing the new implementation. Prior work and dependencies list the intermediate credited versions and their contributions individually."
+  },
+  "evidence": {
+    "kind": "ratchet",
+    "artifact_path": "research/artifacts/dom-bounded-decimals-and-spaces.json",
+    "reproduce": "Run pnp check research/submissions/dom-bounded-decimals-and-spaces.json and pnp preflight PR_NUMBER --wait. To reproduce locally, use scripts/rattle_bundle.py pack --artifact research/artifacts/dom-bounded-decimals-and-spaces.json --out candidate/dom_parser.rattle and run ./eval-dom-v2.sh with the pinned verifier and a packer that emits rattle-json-dom-v1 for rfc8259-dom-tape-x86-v2.",
+    "ratchet": "rfc8259-dom-tape-x86-v2"
+  },
+  "dependencies": [
+    {
+      "id": "pr-61-85c47d8e5269-f5f28dbf63f2",
+      "use": "I used the credited implementation as the direct base, including its shared array integer parsing, slot operations and updated key handling.",
+      "importance": "Direct verified base and current credited implementation."
+    },
+    {
+      "id": "pr-60-4b100322066a-caab6178156d",
+      "use": "I integrated my adjacent numeric pair decoder and compact row parser with this credited version, retaining the shared slot operations and decimal masks.",
+      "importance": "The numeric run and slot structure underpin the modified code."
+    },
+    {
+      "id": "pr-59-0f4c7f0f5a8b-8c4652d9b7a5",
+      "use": "I used the credited implementation as the preceding base, retaining its vector bounds checks, number headers, tape slots and general grammar.",
+      "importance": "The numeric run and slot structure underpin the modified code."
+    },
+    {
+      "id": "pr-58-988ddbba5b0d-445d6ae44505",
+      "use": "I adapted the nested number runs and their proofs to dispatch on the row context.",
+      "importance": "The numeric run and slot structure underpin the modified code."
+    },
+    {
+      "id": "pr-57-807aaf129f60-38e955cc6042",
+      "use": "I used the verified digit reduction and row decoder as the earlier integration base for the changes.",
+      "importance": "The numeric run and slot structure underpin the modified code."
+    },
+    {
+      "id": "pr-44-a6210a1a4a32-555608765ec6",
+      "use": "I extended the verified parser from PR 44 (dom-hybrid-cursors-slots), using its cursor representation, digit reducers, recursive grammar, object batches, Unicode decoder and proofs as the starting point for the universal track.",
+      "importance": "This artifact is the verified DOM relay seed and supplies the general parser and fallback proofs."
+    },
+    {
+      "id": "pr-41-5811260e19ae-f8ab3b804018",
+      "use": "The paired decimal path in the relay derives from PR 41. I used the digit group layout and proof obligations in that implementation when developing the revised parallel reduction.",
+      "importance": "Its packed digit layout supplies the basis for the revised two-lane decimal reduction."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x9749f3ae9865a4723105D4c518696aF6397A6067",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Codex"
+    },
+    "contributions": "Using Codex, I implemented the adjacent numeric pair decoder, compact row runs, and the changes to escapes and keys. I proved their effects on the output and unread input, integrated them with the credited relay, and measured the complete parser."
+  },
+  "limitations": "The score is the pinned checker’s virtual cycle metric on its nine files. It does not predict native throughput or the cost on every input. Unrecognized layouts take the general grammar. The final score and eligibility depend on the independent arena run and the record at review time."
+}
