@@ -13,7 +13,7 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "Fused SIMD price/row runs, 8-byte SWAR decimals, and raw UTF-8 string loops in a verified JSON DOM parser at 1,939 cycles/kB",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-56-f182296aff8e-010a1dd6fb9a.json",
       "run": "https://github.com/MuncleUscles/rattle-json-ratchets/actions/runs/50811901185",
-      "updatedAt": "2026-12-21T13:46:26.818Z",
+      "updatedAt": "2026-12-21T13:46:30.526Z",
       "commentId": 7913899137,
       "githubAuthorId": 69322289,
       "prCreatedAt": "2026-12-20T02:36:30Z",
