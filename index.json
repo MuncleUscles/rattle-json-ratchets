@@ -20,13 +20,22 @@
       "impactReserve": "65",
       "reserveReturned": "65",
       "reserveSettled": true,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-73-e064cdaef040-d4b2379a2cb9",
+        "status": "settled",
+        "budget": 65,
+        "band_points": 21,
+        "paid_points": "0",
+        "returned_points": "65",
+        "allocations": [],
+        "reason": "No verified direct dependency; the unused reserve returns to the result's contributor."
+      },
       "dependencies": [
         "pr-50-4ce3827d5ba2-80080a5bfcdb"
       ],
       "report": "reports/pr-73-e064cdaef040-d4b2379a2cb9.json",
       "run": "https://github.com/MuncleUscles/rattle-json-ratchets/actions/runs/50730883938",
-      "updatedAt": "2026-12-21T05:01:01.020Z",
+      "updatedAt": "2026-12-21T05:01:05.803Z",
       "commentId": 7901944050,
       "githubAuthorId": 210433656,
       "prCreatedAt": "2026-12-21T04:49:34Z",
