@@ -21,8 +21,9 @@
       ],
       "report": "reports/pr-72-d7eaf0075fc0-b5f2f9fa0622.json",
       "run": "https://github.com/MuncleUscles/rattle-json-ratchets/actions/runs/50722865070",
-      "updatedAt": "2026-12-21T03:53:57.784Z",
+      "updatedAt": "2026-12-21T03:54:08.135Z",
       "commentId": 7900805125,
+      "creditDueAt": 1797825279634,
       "githubAuthorId": 210433656,
       "prCreatedAt": "2026-12-21T03:40:55Z",
       "needsResume": true
