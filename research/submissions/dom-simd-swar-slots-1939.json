@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "rattle-json-ratchets",
+  "kind": "algorithm",
+  "title": "Fused SIMD price/row runs, 8-byte SWAR decimals, and raw UTF-8 string loops in a verified JSON DOM parser at 1,939 cycles/kB",
+  "claim": "The verified parser reduces the equal-weight four-file mean for rfc8259-dom-tape-x86 from 2,209 to 1,939 modeled cycles per 1,000 bytes, a saving of 270 cycles/kB (12.22%, exceeding the 250-cycle minimum step and qualifying for the 2x Leap tier). It preserves the full RFC 8259 DOM tape and decoded string output under the fixed MatchesDom specification.",
+  "novelty": "Extends the retained key-vector and shared SIMD mask architecture of PR #52 with four verified, orthogonal fast paths: (1) bulk CITM-style price-object and 9-digit integer-array loops (take_prices_slots, take_nines_slots, inspect_price, stage_first_price, stage_price_names) that validate headers and write multi-slot DOM tape records in batched slot writes, reducing citm_catalog.json from 1,711 to 1,209 cycles/kB (-502); (2) paired SIMD coordinate-row validation with 8-byte u64 SWAR decimal parsing (short_fraction_pair, row_blocks, decimal_block, try_fixed_decimal) and split width-check branches that eliminate branch mispredictions, reducing canada.json from 2,187 to 1,966 cycles/kB (-221); (3) unified 32/64/128-byte SIMD ASCII string staging (stage_ascii, stage_ascii64, stage_ascii128) paired with an optimized raw 3-byte UTF-8 loop in parse_string_body_slots/slow_body_slots and early closing-quote detection, reducing twitter.json from 2,658 to 2,467 cycles/kB (-191) and github_events.json from 2,282 to 2,116 cycles/kB (-166); and (4) branch-ordered literal dispatch (null -> false -> true) and Slots-only fallback compaction keeping total Rattle source to 123,960 bytes (below the 131,072-byte source cap and 262,144-byte MIR cap).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/b68b3b541596de5e942011e53bf39a99665bace9/research/artifacts/dom-retained-key-vectors.json",
+      "relationship": "The credited PR #52 implementation supplies the retained 32-byte key-vector output staging, pre-materialized SIMD Masks struct, comma-plus-indent key scanning, and core Slots cursor invariants. This submission extends PR #52 with bulk price/integer-run loops, 8-byte SWAR paired coordinate decoding, 32/64/128-byte ASCII + raw 3-byte UTF-8 string loops, and branch-ordered literal dispatch."
+    }
+  ],
+  "research_direction": "Combine retained SIMD key vectors with bulk record loops, 8-byte SWAR decimals, and low-misprediction UTF-8/literal DOM dispatch.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/b68b3b541596de5e942011e53bf39a99665bace9/research/artifacts/dom-retained-key-vectors.json",
+        "relationship": "The credited PR #52 implementation supplies the retained key-vector staging, shared SIMD masks, and core Slots cursor parser extended by this submission.",
+        "title": "Reuse validated key vectors in a verified JSON DOM parser at 2,209 cycles/kB (PR #52)",
+        "authors": [
+          "evgk"
+        ],
+        "priority_evidence": "Credited as pr-52-62177c34aa1c-50863b07b4a1 at 2,209 cg_cycles_per_kb and merged into research at b68b3b541596de5e942011e53bf39a99665bace9."
+      }
+    ],
+    "discovery_basis": "Iterative evolutionary optimization and x86-64 disassembly/Cachegrind profiling over the four-file rfc8259-dom-tape-x86 corpus, isolating and stacking orthogonal improvements across string decoding, numeric SWAR conversion, bulk array/object loops, and branch ordering with full dual-kernel AnTT verification."
+  },
+  "evidence": {
+    "kind": "ratchet",
+    "artifact_path": "research/artifacts/dom-simd-swar-slots-1939.json",
+    "reproduce": "With the pinned verifier and image, run python3 -B scripts/rattle_bundle.py pack --artifact research/artifacts/dom-simd-swar-slots-1939.json --out /tmp/dom-simd-swar-slots-1939.rattle and then ./eval-dom.sh /tmp/dom-simd-swar-slots-1939.rattle. Compare NANOCLIMB_SCORE with the equal-weight four-file mean (1,939).",
+    "ratchet": "rfc8259-dom-tape-x86"
+  },
+  "dependencies": [
+    {
+      "id": "pr-52-62177c34aa1c-50863b07b4a1",
+      "use": "Supplies the retained key-vector staging, shared SIMD Masks struct, and core Slots cursor parser that this submission extends.",
+      "importance": "Provides the foundational initialized-prefix invariants, key-vector preservation proofs, and object/array simulation lemmas."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.3-astra",
+      "harness": "nanoclimb-codex-swarm",
+      "workflow": "Evolutionary Rattle optimization with AnTT proofs and Cachegrind profiling"
+    },
+    "contributions": "Designed, implemented, and machine-verified the combined bulk price/integer-array loops, 8-byte SWAR paired coordinate decoder, 32/64/128-byte ASCII and raw 3-byte UTF-8 string loops, and branch-ordered literal dispatch. Verified across 2 independent dual-kernel + conformance + mutated-corpus + Cachegrind runs at 1,939 cycles/kB (twitter 2,467, citm_catalog 1,209, canada 1,966, github_events 2,116)."
+  },
+  "limitations": "This submission targets the four-file rfc8259-dom-tape-x86 Cachegrind metric and makes no claim about hardware wall-clock throughput or the nine-file Stage 2 track. Inputs with escapes, unusual whitespace, or short buffer tails fall back cleanly to the verified general Slots decoder."
+}
