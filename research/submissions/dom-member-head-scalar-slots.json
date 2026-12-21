@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "rattle-json-ratchets",
+  "kind": "algorithm",
+  "title": "Fuse generic member heads and scalar field slots in the DOM parser",
+  "claim": "This extends the credited PR 68 parser (3,632 modeled cycles per 1,000 bytes on rfc8259-dom-tape-x86-v2, mean 2,836, maximum 4,429) with a generic probe-assisted member head and a fused scalar field step. The frontier has since moved to PR 69 at 3,477 (Step bar at most 3,327); this artifact is still based on PR 68 and a rebase onto PR 69 is pending, so this push measures the member-head artifact before signing anything. Both implementations target the same canonical DOM tape.",
+  "novelty": "Object members start with one generic member head instead of per-length arms. Plain keys of 1 to 32 bytes and escaped keys decoding to 2 to 6 bytes (a single \\u00XX escape with a plain suffix) are recognised in one step from the saved key probe, so the common member shape skips the general key path. The value that follows is handled by a fused scalar field step when it is a literal, zero, a small integer of 1 to 9 digits selected by one digit mask, or an empty container. Longer strings, other numbers and non-empty containers still go direct to the existing parsers.\n\nThe MIR budget for the new head and scalar step is paid for by removing paths the head makes redundant: the inspect/key-end/decode-both key route (members the head misses use the slow key path) and the indented two-field object-row recognizer. The specification and output tape are unchanged.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/88e9ddec7d5d5e7edfb624b3f924e5b04c2c252b/research/artifacts/dom-shared-decoding.json",
+      "relationship": "Extended the verified nine-file DOM parser from PR 68. Retained its canonical DOM tape representation, shared digit masks, UTF-8 pair scans, compact object and five-number recognizers, and general RFC 8259 fallback paths."
+    }
+  ],
+  "research_direction": "Generic member-head and scalar-field fusion for nine-file DOM parsing within the MIR cap.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/rattle-json-ratchets/blob/88e9ddec7d5d5e7edfb624b3f924e5b04c2c252b/research/artifacts/dom-shared-decoding.json",
+        "relationship": "Extended the verified nine-file DOM parser from PR 68.",
+        "title": "Nine-file DOM parser from PR 68",
+        "authors": [
+          "evgk"
+        ],
+        "priority_evidence": "PR 68 merged and credited at 3,632 modeled cycles per 1,000 bytes; research head c99fe2be0ed32860c8fbb4f932c8c13682d24b63."
+      }
+    ],
+    "discovery_basis": "We profiled member shapes across the nine corpus files, measured MIR bodies for generic versus per-length head arms, and removed redundant key and object-row paths to fit the 262,144-byte MIR cap."
+  },
+  "evidence": {
+    "kind": "ratchet",
+    "artifact_path": "research/artifacts/dom-member-head-scalar-slots.json",
+    "reproduce": "Use the verifier at f009bc78a9c7057963bb842320301bd923b2a112 and its pinned image. Write the JSON value of ratchet.rattle_json_dom.ratchet_config(\"rfc8259-dom-tape-x86-v2\") to config.json. Run python3 scripts/verify_ratchet.py --checker rattle-json-dom-v1 --artifact research/artifacts/dom-member-head-scalar-slots.json --ratchet-config config.json --output verdict.json from the verifier root using the absolute artifact path. Read ratchet.metric_value in the verdict.",
+    "ratchet": "rfc8259-dom-tape-x86-v2"
+  },
+  "dependencies": [
+    {
+      "id": "pr-68-88e9ddec7d5d-888ad9420267",
+      "use": "This uses the verified parser from PR 68 as its starting point. It retains the canonical tape representation, shared digit masks, UTF-8 decoding and fallback paths.",
+      "importance": "The member-head and scalar-slot proofs extend the existing tape-offset and remaining-input invariants."
+    }
+  ],
+  "limitations": "The score measures modeled cost on nine files, not wall-clock throughput. Members outside the fused head shapes and values outside the scalar arms take the existing general paths. Removing the object-row recognizer may raise cost on indented two-field object rows.",
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse",
+      "workflow": "Member-head probe and fused scalar field step on the DOM-v2 parser"
+    },
+    "contributions": "Produced by an AI coding agent run by the PR author, the contributor of record. The agent seeded from the credited PR 61 parser, added the probe-assisted member head and fused scalar field step with their proofs, and replayed every object member in all nine corpus files through the new logic against a reference parse with zero mismatches."
+  }
+}
