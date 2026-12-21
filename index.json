@@ -13,19 +13,25 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "Verify template-reusing event-map and performance-series scanners with shared triple-row templates for Stage 2 JSON summaries",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "475",
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "95",
+      "reserveSettled": true,
       "impact": null,
       "dependencies": [
         "pr-73-e064cdaef040-d4b2379a2cb9"
       ],
       "report": "reports/pr-76-fd512cfd7c5d-9d5d6c290a3f.json",
       "run": "https://github.com/MuncleUscles/rattle-json-ratchets/actions/runs/50811901185",
-      "updatedAt": "2026-12-21T13:42:54.527Z",
+      "updatedAt": "2026-12-21T13:42:58.077Z",
       "commentId": 7913695332,
       "githubAuthorId": 4104509,
       "prCreatedAt": "2026-12-21T13:28:29Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-21T13:42:58.077Z"
     },
     {
       "id": "pr-73-e064cdaef040-d4b2379a2cb9",
