@@ -13,7 +13,7 @@
       "evidenceKind": "ratchet",
       "verification": "verified",
       "title": "Verify nested record-series scanner reusing inner row templates across outer objects for Stage 2 JSON summaries",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -21,7 +21,7 @@
       ],
       "report": "reports/pr-73-e064cdaef040-d4b2379a2cb9.json",
       "run": "https://github.com/MuncleUscles/rattle-json-ratchets/actions/runs/50730883938",
-      "updatedAt": "2026-12-21T04:54:47.490Z",
+      "updatedAt": "2026-12-21T04:54:51.190Z",
       "commentId": 7901944050,
       "githubAuthorId": 210433656,
       "prCreatedAt": "2026-12-21T04:49:34Z",
